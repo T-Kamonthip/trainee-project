@@ -1,0 +1,26 @@
+{
+  "name": "trainee",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@primeuix/themes": "^3.1.1",
+    "primevue": "^5.0.6",
+    "sass": "^1.108.2",
+    "sass-migrator": "^2.7.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@vitejs/devtools": "^0.8.3",
+    "@vitejs/devtools-rolldown": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "sass-embedded": "^1.108.2",
+    "vite": "^8.4.0"
+  }
+}
