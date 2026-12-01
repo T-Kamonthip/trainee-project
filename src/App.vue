@@ -1,7 +1,7 @@
 <script setup>
-import mainVue from '@/views/main-vue.vue'
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <mainVue />
+  <RouterView />
 </template>

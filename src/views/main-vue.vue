@@ -4,30 +4,43 @@
   <button @click="handleClick" class="btn-red">Click Me</button>
   <div>{{ message }}</div>
   <div>
-    <InputNumber v-model="count" :invalid="count < 5" suffix=" %" @input="handleInput"></InputNumber>
+    <InputNumber
+      v-model="count"
+      :invalid="count < 5"
+      suffix=" %"
+      @input="handleInput"
+    ></InputNumber>
+  </div>
+  <div>
+    <button @click="goToExample" class="btn-red">Go to example</button>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted } from "vue";
+import { useRouter } from 'vue-router'
 
-const message = ref('Hello world!')
-const name = ref("")
-const count = ref(0)
+const router = useRouter();
+
+const message = ref("Hello world!");
+const name = ref("");
+const count = ref(0);
 
 onMounted(() => {
-  message.value = 'Mounted! You can enter your name and click the button.'
-})
+  message.value = "Mounted! You can enter your name and click the button.";
+});
 
 const handleClick = () => {
-  message.value = `Hello ${name.value}!`
-}
+  message.value = `Hello ${name.value}!`;
+};
 
 const handleInput = (value) => {
-  console.log('Input value changed:', value.value)
-}
+  console.log("Input value changed:", value.value);
+};
 
+const goToExample = () => {
+    router.push({ name: 'Example' });
+};
 </script>
 
-<style>
-</style>
+<style></style>
