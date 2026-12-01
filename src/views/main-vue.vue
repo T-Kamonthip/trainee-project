@@ -2,6 +2,7 @@
   <h1>Main Vue View</h1>
   <input type="text" v-model="name" class="input-text" />
   <button @click="handleClick" class="btn-red">Click Me</button>
+  <button @click="goToPalm" class="btn-blue">Go to Palm</button>
   <div>{{ message }}</div>
   <div>
     <InputNumber
@@ -18,7 +19,7 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import { useRouter } from 'vue-router'
+import { useRouter } from "vue-router";
 
 const router = useRouter();
 
@@ -39,7 +40,11 @@ const handleInput = (value) => {
 };
 
 const goToExample = () => {
-    router.push({ name: 'Example' });
+  router.push({ name: "Example" });
+};
+
+const goToPalm = () => {
+  router.push({ name: "Palm" });
 };
 </script>
 
