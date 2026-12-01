@@ -14,6 +14,9 @@
   <div>
     <button @click="goToExample" class="btn-red">Go to example</button>
   </div>
+  <div>
+    <button @click="goToChart" class="btn-red">Go to chart</button>
+  </div>
 </template>
 
 <script setup>
@@ -40,6 +43,9 @@ const handleInput = (value) => {
 
 const goToExample = () => {
     router.push({ name: 'Example' });
+};
+const goToChart = () => {
+    router.push({ name: 'chart' });
 };
 </script>
 
