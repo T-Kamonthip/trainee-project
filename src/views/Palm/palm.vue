@@ -1,5 +1,5 @@
 <template>
-  <div class="flex justify-center">
+  <div class="card-container">
     <Card class="max-w-sm w-full">
       <template #title>เข้าสู่ระบบ</template>
 
