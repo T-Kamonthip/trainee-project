@@ -26,7 +26,7 @@ const router = createRouter({
     {
       path: "/page1",
       name: "page1",
-      component: () => import("../views/page1.vue"),
+      component: () => import("../views/Palm/page1.vue"),
     },
     {},
   ],

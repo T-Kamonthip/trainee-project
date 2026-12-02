@@ -20,12 +20,28 @@
           <!-- รหัสผ่าน -->
           <div class="form-group">
             <label for="password">รหัสผ่าน</label>
-            <InputText
-              id="password"
-              v-model="password"
-              type="password"
-              placeholder="กรอกรหัสผ่าน"
-            />
+
+            <IconField class="password-field">
+              <!-- ไอคอนกุญแจด้านซ้าย -->
+              <InputIcon class="lock-icon">
+                <Lock :size="16" />
+              </InputIcon>
+
+              <!-- ช่องกรอกรหัสผ่าน -->
+              <InputText
+                id="password"
+                v-model="password"
+                :type="mask ? 'password' : 'text'"
+                placeholder="กรอกรหัสผ่าน"
+                fluid
+              />
+
+              <!-- ไอคอนดวงตาด้านขวา -->
+              <InputIcon class="toggle-password" @click="mask = !mask">
+                <Eye v-if="mask" :size="16" />
+                <EyeSlash v-else :size="16" />
+              </InputIcon>
+            </IconField>
           </div>
 
           <!-- ปุ่มเข้าสู่ระบบ -->
@@ -100,11 +116,20 @@
 import { ref, watch } from "vue";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "primevue/usetoast";
+import { useRouter } from "vue-router";
+import Eye from "@primeicons/vue/eye";
+import EyeSlash from "@primeicons/vue/eye-slash";
+import Lock from "@primeicons/vue/lock";
+
+const router = useRouter();
 
 // กำหนดตัวแปรสำหรับเข้าสู่ระบบ
 const username = ref("");
 const password = ref("");
 const message = ref("");
+
+// กำหนดตัวแปรสำหรับการซ่อน/แสดงรหัสผ่าน
+const mask = ref(true);
 
 // กำหนดค่าเริ่มต้นของ Knob
 const value = ref(0);
@@ -159,6 +184,7 @@ const loginSuccess = () => {
           detail: "เข้าสู่ระบบสำเร็จ",
           life: 3000,
         });
+        router.push({ name: "page1" });
       } else {
         password.value = "";
       }
