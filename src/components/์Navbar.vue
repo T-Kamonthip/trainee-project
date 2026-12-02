@@ -16,9 +16,6 @@
           <Button @click="goToMain" variant="text" class="nav-link">
             หน้าแรก
           </Button>
-
-          <Button variant="text" class="nav-link"> สินค้า </Button>
-
           <Button @click="goToAbout" variant="text" class="nav-link">
             เกี่ยวกับเรา
           </Button>
