@@ -1,0 +1,108 @@
+// กำหนดรูปแบบกล่อง Popup ของ PrimeVue
+.p-confirmdialog {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 16px !important;
+  border: none !important;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+}
+
+// จัด Layout ภายใน Popup
+.custom-confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 380px;
+  max-width: 100%;
+  padding: 30px;
+  box-sizing: border-box;
+  gap: 15px;
+
+  // ไอคอนแสดงสถานะ
+  .confirm-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+
+    i {
+      font-size: 36px;
+    }
+
+    // เข้าสู่ระบบสำเร็จ
+    &.success {
+      background-color: #dcfce7;
+      color: #16a34a;
+    }
+
+    // เข้าสู่ระบบไม่สำเร็จ
+    &.failed {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+  }
+
+  // หัวข้อ
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  // ข้อความ
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  // จัดตำแหน่งปุ่ม
+  .confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+
+    // กำหนดขนาดปุ่มทั้งสอง
+    .p-button {
+      position: static !important;
+      transform: none !important;
+      flex: 1;
+      width: auto !important;
+      height: 42px !important;
+      margin: 0 !important;
+      padding: 10px !important;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    // ปุ่ม Cancel
+    .confirm-cancel {
+      background-color: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #475569 !important;
+
+      &:hover {
+        background-color: #f1f5f9 !important;
+      }
+    }
+
+    // ปุ่ม OK
+    .confirm-accept {
+      background-color: #10b981 !important;
+      border: 1px solid #10b981 !important;
+      color: #ffffff !important;
+
+      &:hover {
+        background-color: #059669 !important;
+      }
+    }
+  }
+}

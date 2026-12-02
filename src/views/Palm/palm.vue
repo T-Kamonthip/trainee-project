@@ -1,55 +1,98 @@
 <template>
   <div class="card-container">
-    <Card class="max-w-sm w-full">
-      <template #title>เข้าสู่ระบบ</template>
+    <Card class="login-card">
+      <template #title>
+        <div class="login-title">เข้าสู่ระบบ</div>
+      </template>
 
       <template #content>
-        <Label for="basic-inputtext">ชื่อผู้ใช้</Label>
-        <div class="flex flex-col gap-1.5 mx-auto w-full max-w-xs">
-          <InputText v-model="username" />
-        </div>
-        <Label for="basic-inputtext">รหัสผ่าน</Label>
-        <div class="flex flex-col gap-1.5 mx-auto w-full max-w-xs">
-          <InputText v-model="password" />
-        </div>
-      </template>
-
-      <template #footer>
-        <template>
-          <ConfirmDialog group="templating">
-            <template #message="slotProps">
-              <div
-                class="flex flex-column align-items-center w-full gap-3 border-bottom-1 surface-border"
-              >
-                <i
-                  :class="slotProps.message.icon"
-                  class="text-6xl text-primary-500"
-                ></i>
-                <p>{{ slotProps.message.message }}</p>
-              </div>
-            </template>
-          </ConfirmDialog>
-          <div class="card flex justify-content-center">
-            <Button @click="showTemplate()" label="Save"></Button>
+        <form class="login-form" @submit.prevent="loginSuccess">
+          <!-- ชื่อผู้ใช้ -->
+          <div class="form-group">
+            <label for="username">ชื่อผู้ใช้</label>
+            <InputText
+              id="username"
+              v-model="username"
+              placeholder="กรอกชื่อผู้ใช้"
+            />
           </div>
-          <Toast />
-        </template>
 
-        <div class="flex flex-col gap-4"></div>
-        <Button @click="loginSuccess" class="w-full">เข้าสู่ระบบ</Button>
-        <div class="text-center text-red-500">{{ message }}</div>
+          <!-- รหัสผ่าน -->
+          <div class="form-group">
+            <label for="password">รหัสผ่าน</label>
+            <InputText
+              id="password"
+              v-model="password"
+              type="password"
+              placeholder="กรอกรหัสผ่าน"
+            />
+          </div>
 
-        <div class="flex justify-center mt-2">
-          <Knob v-model="value" />
-        </div>
-      </template>
+          <!-- ปุ่มเข้าสู่ระบบ -->
+          <Button type="submit" label="เข้าสู่ระบบ" class="login-button" />
 
-      <template>
-        <div class="flex justify-center">
-          <Knob v-model="value" />
-        </div>
+          <!-- ข้อความแจ้งเตือน -->
+          <div v-if="message" class="error-message">
+            {{ message }}
+          </div>
+
+          <!-- ปรับสีพื้นหลัง -->
+          <div class="knob-container">
+            <Knob
+              v-model="value"
+              :size="100"
+              :min="0"
+              :max="100"
+              valueColor="#10b981"
+              rangeColor="#e0e0e0"
+              textColor="#000000"
+            />
+            <span>ปรับสีพื้นหลัง</span>
+          </div>
+        </form>
       </template>
     </Card>
+
+    <!-- Popup แจ้งเตือน -->
+    <ConfirmDialog group="templating">
+      <template #container="{ message, acceptCallback, rejectCallback }">
+        <div class="custom-confirm-dialog">
+          <!-- ไอคอนแสดงสถานะ -->
+          <div
+            class="confirm-icon"
+            :class="{
+              success: message.header === 'Login Success',
+              failed: message.header === 'Login Failed',
+            }"
+          >
+            <i :class="message.icon"></i>
+          </div>
+
+          <!-- หัวข้อ Popup -->
+          <h2>{{ message.header }}</h2>
+
+          <!-- ข้อความแจ้งเตือน -->
+          <p>{{ message.message }}</p>
+
+          <!-- ปุ่มดำเนินการ -->
+          <div class="confirm-actions">
+            <Button
+              :label="message.rejectLabel || 'Cancel'"
+              class="confirm-cancel"
+              @click="rejectCallback"
+            />
+
+            <Button
+              :label="message.acceptLabel || 'OK'"
+              class="confirm-accept"
+              @click="acceptCallback"
+            />
+          </div>
+        </div>
+      </template>
+    </ConfirmDialog>
+
+    <Toast />
   </div>
 </template>
 
@@ -58,14 +101,18 @@ import { ref, watch } from "vue";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "primevue/usetoast";
 
+// กำหนดตัวแปรสำหรับเข้าสู่ระบบ
 const username = ref("");
 const password = ref("");
 const message = ref("");
 
-// เพิ่มค่า Knob
+// กำหนดค่าเริ่มต้นของ Knob
 const value = ref(0);
 
-// เปลี่ยนสีพื้นหลัง Body ตามค่า Knob
+const confirm = useConfirm();
+const toast = useToast();
+
+// เปลี่ยนสีพื้นหลังตามค่า Knob
 watch(
   value,
   (newValue) => {
@@ -76,66 +123,56 @@ watch(
   { immediate: true },
 );
 
-const confirm = useConfirm();
-const toast = useToast();
-
+// ฟังก์ชันเข้าสู่ระบบ
 const loginSuccess = () => {
-  if (username.value === "admin" && password.value === "1234") {
-    message.value = "";
-
-    confirm.require({
-      group: "templating",
-      header: "Login Success",
-      message: "คุณเข้าสู่ระบบสำเร็จแล้ว",
-
-      acceptLabel: "Save",
-      rejectLabel: "Cancel",
-
-      accept: () => {
-        toast.add({
-          severity: "success",
-          summary: "Confirmed",
-          detail: "You have accepted",
-          life: 3000,
-        });
-      },
-
-      reject: () => {
-        toast.add({
-          severity: "error",
-          summary: "Rejected",
-          detail: "You have rejected",
-          life: 3000,
-        });
-      },
-    });
-  } else {
-    confirm.require({
-      group: "templating",
-      header: "Login Failed",
-      message: "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
-      icon: "pi pi-exclamation-circle",
-      acceptLabel: "Login Again",
-      rejectLabel: "Cancel",
-
-      accept: () => {
-        toast.add({
-          severity: "success",
-          summary: "Confirmed",
-          detail: "You have accepted",
-          life: 3000,
-        });
-      },
-
-      reject: () => {
-        toast.add({
-          severity: "error",
-          summary: "Rejected",
-          detail: "You have rejected",
-          life: 3000,
-        });
-      },
-    });
+  if (!username.value.trim() || !password.value) {
+    message.value = "กรุณากรอกชื่อผู้ใช้และรหัสผ่าน";
+    return;
   }
+
+  message.value = "";
+
+  // ตรวจสอบชื่อผู้ใช้และรหัสผ่าน
+  const isSuccess = username.value === "admin" && password.value === "1234";
+
+  // แสดงกล่องแจ้งเตือนตามผลการเข้าสู่ระบบ
+  confirm.require({
+    group: "templating",
+
+    header: isSuccess ? "Login Success" : "Login Failed",
+
+    message: isSuccess
+      ? "คุณเข้าสู่ระบบสำเร็จแล้ว"
+      : "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+
+    icon: isSuccess ? "pi pi-check-circle" : "pi pi-exclamation-circle",
+
+    acceptLabel: isSuccess ? "OK" : "Login Again",
+    rejectLabel: "Cancel",
+
+    // เมื่อกดยืนยัน
+    accept: () => {
+      if (isSuccess) {
+        toast.add({
+          severity: "success",
+          summary: "Login Success",
+          detail: "เข้าสู่ระบบสำเร็จ",
+          life: 3000,
+        });
+      } else {
+        password.value = "";
+      }
+    },
+
+    // เมื่อกดยกเลิก
+    reject: () => {
+      toast.add({
+        severity: "warn",
+        summary: "Cancelled",
+        detail: "ยกเลิกการดำเนินการ",
+        life: 3000,
+      });
+    },
+  });
 };
 </script>

@@ -19,12 +19,17 @@ const router = createRouter({
       component: () => import("../views/Palm/palm.vue"),
     },
     {
-            path: '/chart',
-            name: 'chart',
-            component: () => import('../views/chart.vue')
-        }
+      path: "/chart",
+      name: "chart",
+      component: () => import("../views/chart.vue"),
+    },
+    {
+      path: "/page1",
+      name: "page1",
+      component: () => import("../views/page1.vue"),
+    },
+    {},
   ],
 });
-
 
 export default router;

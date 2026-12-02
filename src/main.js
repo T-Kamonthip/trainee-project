@@ -12,15 +12,15 @@ import InputText from "primevue/inputtext";
 import ConfirmDialog from "primevue/confirmdialog";
 import ConfirmationService from "primevue/confirmationservice";
 import ToastService from "primevue/toastservice";
-import Knob from 'primevue/knob';
+import Knob from "primevue/knob";
 
 import Card from "primevue/card";
-import Select from 'primevue/select';
-import OrganizationChart from 'primevue/organizationchart';
-import Button from 'primevue/button';
-import ToggleSwitch from 'primevue/toggleswitch';
-import Listbox from 'primevue/listbox';
-import Rating from 'primevue/rating';
+import Select from "primevue/select";
+import OrganizationChart from "primevue/organizationchart";
+import Button from "primevue/button";
+import ToggleSwitch from "primevue/toggleswitch";
+import Listbox from "primevue/listbox";
+import Rating from "primevue/rating";
 const app = createApp(App);
 app.use(PrimeVue, {
   theme: {
@@ -29,16 +29,17 @@ app.use(PrimeVue, {
 });
 
 app.component("InputNumber", InputNumber);
-app.component('Select', Select);
-app.component('OrganizationChart', OrganizationChart);
-app.component('Button', Button);
-app.component('ToggleSwitch', ToggleSwitch);
-app.component('Listbox', Listbox);
-app.component('Rating', Rating);
-// Palm
+app.component("Select", Select);
+app.component("OrganizationChart", OrganizationChart);
+app.component("Button", Button);
+app.component("ToggleSwitch", ToggleSwitch);
+app.component("Listbox", Listbox);
+app.component("Rating", Rating);
+
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
+app.component("Knob", Knob);
 
 app.use(ConfirmationService);
 app.use(ToastService);
