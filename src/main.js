@@ -19,7 +19,11 @@ import InputText from "primevue/inputtext";
 import ConfirmDialog from "primevue/confirmdialog";
 import ConfirmationService from "primevue/confirmationservice";
 import ToastService from "primevue/toastservice";
-import Knob from 'primevue/knob';
+import Knob from "primevue/knob";
+import InputPassword from "primevue/inputpassword";
+import Skeleton from "primevue/skeleton";
+import DataView from "primevue/dataview";
+import Toolbar from "primevue/toolbar";
 
 import Card from "primevue/card";
 import Select from 'primevue/select';
@@ -28,9 +32,6 @@ import Button from 'primevue/button';
 import ToggleSwitch from 'primevue/toggleswitch';
 import Listbox from 'primevue/listbox';
 import Rating from 'primevue/rating';
-
-import Checkbox from 'primevue/checkbox';
-import CheckboxGroup from 'primevue/checkboxgroup';
 const app = createApp(App);
 app.use(PrimeVue, {
   theme: {
@@ -45,23 +46,10 @@ app.component('Button', Button);
 app.component('ToggleSwitch', ToggleSwitch);
 app.component('Listbox', Listbox);
 app.component('Rating', Rating);
-app.component('Checkbox', Checkbox);
-app.component('CheckboxGroup', CheckboxGroup);
-app.component('ToggleButton', ToggleButton);
-app.component('Divider', Divider);
-app.component('Panel', Panel);
-app.component('Tabs', Tabs);
-app.component('TabList', TabList);
-app.component('Tab', Tab);
-app.component('TabPanels', TabPanels);
-app.component('TabPanel', TabPanel);
-
-app.component('Drawer', Drawer);
 // Palm
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
-app.component("Knob", Knob);
 
 app.use(ConfirmationService);
 app.use(ToastService);

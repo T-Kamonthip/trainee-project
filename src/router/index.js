@@ -21,19 +21,13 @@ const router = createRouter({
     {
             path: '/chart',
             name: 'chart',
-            component: () => import('../views/chart/chart.vue')
-    },
-    {
-            path: '/login_c',
-            name: 'login',
-            component: () => import('../views/chart/login_c.vue')
-    },{
-            path:  '/drawer',
-            name: 'drawer',
-            component: () => import('../views/chart/drawer.vue')
-    }
+            component: () => import('../views/chart.vue')
+        }
   ],
 });
 
+router.afterEach((to) => {
+  document.title = `${to.meta.title || "หน้าแรก"} | Gaming Store`;
+});
 
 export default router;
