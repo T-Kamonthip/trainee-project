@@ -122,7 +122,7 @@ import ShoppingCart from "@primeicons/vue/shopping-cart";
 import StarFill from "@primeicons/vue/star-fill";
 import Navbar from "../../components/์Navbar.vue";
 import { CartService } from "@/services/CartService";
-
+import { useRouter } from "vue-router";
 import "@/components/์Navbar.vue";
 import { useToast } from "primevue";
 
@@ -136,7 +136,7 @@ const loading = ref(true);
 const error = ref("");
 
 const toast = useToast();
-
+const router = ref();
 // แสดงข้อความแจ้งเตือนตามสินค้าที่เลือก
 // เพิ่มสินค้าที่เลือกลงตะกร้า
 const show = (item) => {
