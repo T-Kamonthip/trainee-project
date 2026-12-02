@@ -2,10 +2,17 @@ import { createApp } from "vue";
 import "./styles/main.scss";
 import App from "./App.vue";
 import router from "./router";
-
+import ToggleButton from 'primevue/togglebutton';
 import PrimeVue from "primevue/config";
 import Aura from "@primeuix/themes/aura";
-
+import Divider from 'primevue/divider';
+import Panel from 'primevue/panel';
+import Tabs from 'primevue/tabs';
+import TabList from 'primevue/tablist';
+import Tab from 'primevue/tab';
+import TabPanels from 'primevue/tabpanels';
+import TabPanel from 'primevue/tabpanel';
+import Drawer from 'primevue/drawer';
 // Palm
 import InputNumber from "primevue/inputnumber";
 import InputText from "primevue/inputtext";
@@ -19,12 +26,12 @@ import DataView from "primevue/dataview";
 import Toolbar from "primevue/toolbar";
 
 import Card from "primevue/card";
-import Select from "primevue/select";
-import OrganizationChart from "primevue/organizationchart";
-import Button from "primevue/button";
-import ToggleSwitch from "primevue/toggleswitch";
-import Listbox from "primevue/listbox";
-import Rating from "primevue/rating";
+import Select from 'primevue/select';
+import OrganizationChart from 'primevue/organizationchart';
+import Button from 'primevue/button';
+import ToggleSwitch from 'primevue/toggleswitch';
+import Listbox from 'primevue/listbox';
+import Rating from 'primevue/rating';
 const app = createApp(App);
 app.use(PrimeVue, {
   theme: {
@@ -33,20 +40,17 @@ app.use(PrimeVue, {
 });
 
 app.component("InputNumber", InputNumber);
-app.component("Select", Select);
-app.component("OrganizationChart", OrganizationChart);
-app.component("Button", Button);
-app.component("ToggleSwitch", ToggleSwitch);
-app.component("Listbox", Listbox);
-app.component("Rating", Rating);
-app.component("DataView", DataView);
-app.component("Toolbar", Toolbar);
+app.component('Select', Select);
+app.component('OrganizationChart', OrganizationChart);
+app.component('Button', Button);
+app.component('ToggleSwitch', ToggleSwitch);
+app.component('Listbox', Listbox);
+app.component('Rating', Rating);
+// Palm
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
-app.component("Knob", Knob);
-app.component("InputPassword", InputPassword);
-app.component("Skeleton", Skeleton);
+
 app.use(ConfirmationService);
 app.use(ToastService);
 app.use(router);
