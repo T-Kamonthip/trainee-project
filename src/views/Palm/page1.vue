@@ -121,6 +121,7 @@ import Heart from "@primeicons/vue/heart";
 import ShoppingCart from "@primeicons/vue/shopping-cart";
 import StarFill from "@primeicons/vue/star-fill";
 import Navbar from "../../components/์Navbar.vue";
+import { CartService } from "@/services/CartService";
 
 import "@/components/์Navbar.vue";
 import { useToast } from "primevue";
@@ -137,13 +138,32 @@ const error = ref("");
 const toast = useToast();
 
 // แสดงข้อความแจ้งเตือนตามสินค้าที่เลือก
+// เพิ่มสินค้าที่เลือกลงตะกร้า
 const show = (item) => {
+  const isAdded = CartService.addToCart(item);
+
+  // ตรวจสอบว่าสามารถเพิ่มสินค้าได้หรือไม่
+  if (!isAdded) {
+    toast.add({
+      severity: "warn",
+      summary: "ไม่สามารถเพิ่มสินค้าได้",
+      detail: "สินค้าหมดหรือจำนวนสินค้าในตะกร้าถึงจำนวนสต็อกแล้ว",
+      life: 3000,
+    });
+
+    return;
+  }
+
+  // แจ้งเตือนเมื่อเพิ่มสินค้าสำเร็จ
   toast.add({
     severity: "success",
     summary: "เพิ่มสินค้าลงตะกร้าสำเร็จ",
     detail: `${item.name} ถูกเพิ่มลงตะกร้าสินค้าแล้ว`,
     life: 3000,
   });
+
+  // เปลี่ยนไปยังหน้าตะกร้าสินค้า
+  router.push({ name: "page2" });
 };
 
 // โหลดข้อมูลสินค้าเมื่อเปิดหน้าเว็บ

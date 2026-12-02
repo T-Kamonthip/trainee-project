@@ -31,26 +31,30 @@
   .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     white-space: nowrap;
 
     .brand-icon {
       display: flex;
-      align-items: center;
       justify-content: center;
-      color: #34d399;
+      align-items: center;
+      width: 42px;
+      height: 42px;
+      background-color: #10b981;
+      color: #ffffff;
+      border-radius: 10px;
       font-size: 28px;
 
       svg {
-        width: 28px;
-        height: 28px;
+        width: 24px;
+        height: 24px;
       }
     }
 
     .brand-name {
-      color: $navbar-text;
       font-size: 20px;
       font-weight: 600;
+      color: #ffffff;
     }
   }
 
@@ -91,6 +95,82 @@
     display: flex;
     align-items: center;
     gap: 12px;
+
+    // ปุ่มตะกร้าสินค้า
+    .cart-button {
+      //   position: relative !important;
+      display: inline-flex !important;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 38px !important;
+
+      width: 38px !important;
+      min-width: 38px !important;
+      max-width: 38px !important;
+
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+
+      padding: 0 !important;
+      margin: 0 !important;
+      gap: 0 !important;
+
+      border: none !important;
+      border-radius: 6px;
+      background-color: transparent !important;
+      color: #ffffff !important;
+
+      overflow: visible !important;
+      box-sizing: border-box;
+      cursor: pointer;
+
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #27272a !important;
+      }
+
+      // กำหนดขนาดไอคอนตะกร้า
+      .cart-icon,
+      > svg {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px;
+        flex-shrink: 0;
+      }
+
+      // จำนวนสินค้ามุมขวาบน
+      .cart-badge {
+        top: -2px !important;
+        right: -2px !important;
+        left: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        margin: 0 !important;
+
+        background-color: #10b981 !important;
+        color: #ffffff !important;
+        border: 2px solid #18181b;
+        border-radius: 20px;
+
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+
+        box-sizing: border-box;
+        pointer-events: none;
+        z-index: 2;
+      }
+    }
   }
 
   // ช่องค้นหาสินค้า
@@ -130,6 +210,7 @@
       right: auto !important;
       transform: translateY(-50%) !important;
       margin: 0 !important;
+
       display: flex;
       align-items: center;
       color: $navbar-secondary;
@@ -170,34 +251,7 @@
     }
   }
 
-  .navbar-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    .brand-icon {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 42px;
-      height: 42px;
-      background-color: #10b981;
-      color: #ffffff;
-      border-radius: 10px;
-
-      svg {
-        width: 24px;
-        height: 24px;
-      }
-    }
-
-    .brand-name {
-      font-size: 20px;
-      font-weight: 600;
-      color: #ffffff;
-    }
-  }
-  // ป้องกัน Global CSS ของ Button เข้ามาทับ
+  // ป้องกัน Global CSS เข้ามาทับปุ่ม
   .p-button {
     position: static !important;
     transform: none !important;

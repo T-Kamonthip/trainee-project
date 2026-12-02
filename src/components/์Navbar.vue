@@ -35,7 +35,22 @@
           <InputText placeholder="ค้นหาสินค้า..." />
         </IconField>
 
-        <ShoppingCart @click="goToShoppingCart" />
+        <!-- ตะกร้าสินค้า -->
+        <Button
+          variant="text"
+          class="cart-button"
+          @click="goToShoppingCart"
+          aria-label="ตะกร้าสินค้า"
+        >
+          <ShoppingCart class="cart-icon" />
+
+          <Badge
+            v-if="totalQuantity > 0"
+            :value="totalQuantity > 99 ? '99+' : totalQuantity"
+            severity="success"
+            class="cart-badge"
+          />
+        </Button>
 
         <!-- ปุ่มออกจากระบบ -->
         <Button @click="goToLogout" class="logout-button" size="small">
@@ -51,9 +66,19 @@ import Prime from "@primeicons/vue/prime";
 import Search from "@primeicons/vue/search";
 import ShoppingCart from "@primeicons/vue/shopping-cart";
 
+import Badge from "primevue/badge";
+import Button from "primevue/button";
+import Toolbar from "primevue/toolbar";
+import IconField from "primevue/iconfield";
+import InputIcon from "primevue/inputicon";
+import InputText from "primevue/inputtext";
+
 import { useRouter } from "vue-router";
+import { CartService } from "@/services/CartService";
 
 const router = useRouter();
+
+const { totalQuantity } = CartService;
 
 const goToMain = () => {
   router.push("/page1");
