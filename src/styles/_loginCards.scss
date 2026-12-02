@@ -1,0 +1,205 @@
+// จัดการ์ดให้อยู่กลางหน้าจอ
+.card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+
+  // รูปแบบการ์ด
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    height: auto !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    .p-card-body {
+      width: 100% !important;
+      height: auto !important;
+      padding: 30px !important;
+      box-sizing: border-box;
+      background-color: transparent !important;
+    }
+
+    .p-card-content {
+      padding: 0 !important;
+    }
+  }
+
+  // หัวข้อ
+  .login-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  // จัดฟอร์มในแนวตั้ง
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      label {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      // รูปแบบ InputText ทั่วไป
+      .p-inputtext {
+        width: 100%;
+        height: 42px;
+        margin: 0 !important;
+        padding: 10px 12px;
+        box-sizing: border-box;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+
+        &::placeholder {
+          color: #94a3b8;
+        }
+      }
+
+      // ช่องกรอกรหัสผ่าน
+      .password-field {
+        position: relative !important;
+        display: block;
+        width: 100%;
+
+        // เว้นพื้นที่สำหรับไอคอนทั้งสองด้าน
+        .p-inputtext {
+          width: 100%;
+          height: 42px;
+          padding-left: 40px !important;
+          padding-right: 40px !important;
+          box-sizing: border-box;
+        }
+
+        // กำหนดตำแหน่งไอคอนทั้งสอง
+        .lock-icon,
+        .toggle-password {
+          position: absolute !important;
+          top: 50% !important;
+          transform: translateY(-50%) !important;
+          margin: 0 !important;
+
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          width: 20px;
+          height: 20px;
+          color: #64748b;
+          z-index: 2;
+
+          svg {
+            width: 16px;
+            height: 16px;
+          }
+        }
+
+        // กุญแจอยู่ด้านซ้ายภายใน Input
+        .lock-icon {
+          left: 12px !important;
+          right: auto !important;
+          pointer-events: none;
+        }
+
+        // ดวงตาอยู่ด้านขวาภายใน Input
+        .toggle-password {
+          right: 12px !important;
+          left: auto !important;
+          cursor: pointer;
+          pointer-events: auto;
+
+          &:hover {
+            color: #10b981;
+          }
+        }
+      }
+    }
+
+    // ปุ่มเข้าสู่ระบบ
+    .login-button {
+      position: static !important;
+      width: 100% !important;
+      height: 45px !important;
+      margin: 0 !important;
+      padding: 10px !important;
+      transform: none !important;
+      box-sizing: border-box;
+      border-radius: 6px;
+      background-color: #10b981 !important;
+      border-color: #10b981 !important;
+      color: #ffffff !important;
+
+      &:hover {
+        background-color: #059669 !important;
+      }
+    }
+
+    // ข้อความแจ้งเตือน
+    .error-message {
+      text-align: center;
+      color: #ef4444;
+      font-size: 14px;
+    }
+
+    // จัดตำแหน่ง Knob
+    .knob-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+
+      .p-knob {
+        display: inline-flex;
+        width: 100px;
+        height: 100px;
+      }
+
+      span {
+        font-size: 14px;
+        color: #64748b;
+      }
+    }
+  }
+}
+
+// รูปแบบ Popup
+.confirm-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+
+  i {
+    font-size: 48px;
+  }
+
+  .pi-check-circle {
+    color: #22c55e;
+  }
+
+  .pi-exclamation-circle {
+    color: #ef4444;
+  }
+}

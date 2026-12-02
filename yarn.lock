@@ -892,6 +892,11 @@ postcss@^8.5.32, postcss@^8.5.33:
     picocolors "^1.1.1"
     source-map-js "^1.2.4"
 
+primeicons@^8.1.0:
+  version "8.1.0"
+  resolved "https://registry.yarnpkg.com/primeicons/-/primeicons-8.1.0.tgz#94cfb18f529564140bf890183139981ab0359429"
+  integrity sha512-IzkmsF957XVhx8wWabeCJ8fzzKQY+zLNrkOo7ta8fr03lC+E6A1EpcRpkP3Q0T/HLhaK9SR+Z4IMybZOT+19EA==
+
 primevue@^5.0.6:
   version "5.0.6"
   resolved "https://registry.yarnpkg.com/primevue/-/primevue-5.0.6.tgz#8114011d71ae42a32fcd65360b55eefd6f3f5377"

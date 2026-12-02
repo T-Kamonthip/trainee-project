@@ -13,27 +13,54 @@ const router = createRouter({
       name: "Example",
       component: () => import("../views/example.vue"),
     },
+
+    // Palm
     {
-      path: "/palm",
-      name: "Palm",
-      component: () => import("../views/Palm/palm.vue"),
+      path: "/login",
+      name: "Login",
+      component: () => import("../views/Palm/login.vue"),
+      meta: { title: "เข้าสู่ระบบ" },
     },
     {
-            path: '/chart',
-            name: 'chart',
-            component: () => import('../views/chart/chart.vue')
+      path: "/product",
+      name: "Product",
+      component: () => import("../views/Palm/product.vue"),
+      meta: { title: "หน้าแรก" },
     },
     {
-            path: '/login_c',
-            name: 'login',
-            component: () => import('../views/chart/login_c.vue')
-    },{
-            path:  '/drawer',
-            name: 'drawer',
-            component: () => import('../views/chart/drawer.vue')
-    }
+      path: "/shopping",
+      name: "shopping",
+      component: () => import("../views/Palm/shoppingCart.vue"),
+      meta: { title: "ตะกร้าสินค้า" },
+    },
+    {
+      path: "/about",
+      name: "About",
+      component: () => import("../views/Palm/aboutme.vue"),
+      meta: { title: "เกี่ยวกับเรา" },
+    },
+
+    // Chart
+    {
+      path: "/chart",
+      name: "chart",
+      component: () => import("../views/chart/chart.vue"),
+    },
+    {
+      path: "/login_c",
+      name: "login",
+      component: () => import("../views/chart/login_c.vue"),
+    },
+    {
+      path: "/drawer",
+      name: "drawer",
+      component: () => import("../views/chart/drawer.vue"),
+    },
   ],
 });
 
+router.afterEach((to) => {
+  document.title = `${to.meta.title || "หน้าแรก"} | Gaming Store`;
+});
 
 export default router;

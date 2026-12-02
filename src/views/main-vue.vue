@@ -47,7 +47,7 @@ const goToExample = () => {
 };
 
 const goToPalm = () => {
-  router.push({ name: "Palm" });
+  router.push({ name: "Login" });
 };
 const goToChart = () => {
     router.push({ name: 'chart' });

@@ -1,4 +1,19 @@
-.p-card {
-  background-color: skyblue !important;
-  color: #000000 !important;
+@import "_variables";
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
 }
+
+body {
+  background-color: $bg2;
+  transition: background-color 0.3s ease;
+}
+
+
+
+  
