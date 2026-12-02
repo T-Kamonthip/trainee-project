@@ -19,7 +19,9 @@
 
           <Button variant="text" class="nav-link"> สินค้า </Button>
 
-          <Button variant="text" class="nav-link"> เกี่ยวกับเรา </Button>
+          <Button @click="goToAbout" variant="text" class="nav-link">
+            เกี่ยวกับเรา
+          </Button>
         </div>
       </div>
     </template>
@@ -90,5 +92,9 @@ const goToShoppingCart = () => {
 
 const goToLogout = () => {
   router.push("/login");
+};
+
+const goToAbout = () => {
+  router.push("/about");
 };
 </script>

@@ -1,0 +1,363 @@
+// ตัวแปรสีหน้า About Us
+$about-bg: #101012;
+$about-card: #18181b;
+$about-border: #3f3f46;
+$about-text: #ffffff;
+$about-secondary: #a1a1aa;
+$about-primary: #34d399;
+
+// พื้นที่หน้า About Us
+.about-container {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  background-color: $about-bg;
+  color: $about-text;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+
+  // ป้ายหัวข้อแต่ละ Section
+  .section-label {
+    color: $about-primary;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  // ส่วนแนะนำเว็บไซต์
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+    min-height: 420px;
+    padding: 60px 24px;
+    box-sizing: border-box;
+
+    background: radial-gradient(ellipse at center, #10352c 0%, $about-bg 70%);
+
+    h1 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+      color: $about-text;
+
+      span {
+        color: $about-primary;
+      }
+    }
+
+    p {
+      max-width: 650px;
+      margin: 0;
+      color: $about-secondary;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    // ปุ่มเลือกชมสินค้า
+    .explore-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      width: auto !important;
+      height: 44px !important;
+      padding: 0 24px !important;
+
+      background-color: #10b981 !important;
+      color: #ffffff !important;
+      border: none !important;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #059669 !important;
+      }
+    }
+  }
+
+  // ส่วนเรื่องราวของเว็บไซต์
+  .about-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 32px;
+
+    .story-image {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid $about-border;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+      }
+    }
+
+    .story-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+      h2 {
+        font-size: 32px;
+        font-weight: 600;
+        color: $about-text;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        color: $about-secondary;
+      }
+    }
+  }
+
+  // ส่วนจุดเด่นของเว็บไซต์
+  .about-features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 32px;
+
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      color: $about-text;
+      margin: 0 0 40px;
+    }
+
+    // แบ่ง Card เป็น 3 คอลัมน์
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      background-color: $about-card !important;
+      border: 1px solid $about-border !important;
+      color: $about-text !important;
+      border-radius: 12px;
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        border-color: $about-primary !important;
+      }
+
+      .p-card-body {
+        width: 100% !important;
+        height: auto !important;
+        padding: 30px !important;
+        background-color: transparent !important;
+        box-sizing: border-box;
+      }
+
+      .p-card-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 60px;
+        height: 60px;
+        background-color: #10352c;
+        color: $about-primary;
+        border-radius: 12px;
+
+        svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 20px;
+        color: $about-text;
+      }
+
+      p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.8;
+        color: $about-secondary;
+      }
+    }
+  }
+
+  // ส่วนข้อมูลผู้พัฒนา
+  .about-developer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+
+    max-width: 850px;
+    margin: 40px auto 80px;
+    padding: 48px 32px;
+    box-sizing: border-box;
+
+    background-color: $about-card;
+    border: 1px solid $about-border;
+    border-radius: 16px;
+
+    .developer-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 80px;
+      height: 80px;
+      background-color: #10352c;
+      color: $about-primary;
+      border-radius: 50%;
+
+      svg {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+      color: $about-text;
+    }
+
+    p {
+      max-width: 600px;
+      margin: 0;
+      color: $about-secondary;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    // แสดงเทคโนโลยีที่ใช้
+    .technology-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+
+      .technology-tag {
+        padding: 8px 14px;
+        background-color: #10352c !important;
+        color: $about-primary !important;
+        border: 1px solid #166534;
+        border-radius: 6px;
+      }
+    }
+  }
+
+  // ส่วนท้ายเว็บไซต์
+  .about-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+
+    padding: 30px;
+    background-color: $about-card;
+    border-top: 1px solid $about-border;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: $about-text;
+    }
+
+    span {
+      font-size: 13px;
+      color: $about-secondary;
+    }
+  }
+
+  // ป้องกัน Global CSS ของ Button เข้ามาทับ
+  .p-button {
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+
+  // รองรับหน้าจอ Tablet
+  @media (max-width: 900px) {
+    .about-story {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .about-features {
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .about-developer {
+      margin: 30px 24px 60px;
+    }
+  }
+
+  // รองรับหน้าจอมือถือ
+  @media (max-width: 600px) {
+    .about-hero {
+      min-height: 350px;
+
+      h1 {
+        font-size: 30px;
+      }
+    }
+
+    .about-story {
+      padding: 30px 16px;
+
+      .story-image img {
+        height: 240px;
+      }
+    }
+
+    .about-features {
+      padding: 30px 16px;
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-developer {
+      margin: 30px 16px;
+      padding: 30px 20px;
+    }
+  }
+}

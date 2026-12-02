@@ -42,6 +42,15 @@ const router = createRouter({
         title: "ตะกร้าสินค้า",
       },
     },
+
+    {
+      path: "/about",
+      name: "About",
+      component: () => import("../views/Palm/aboutme.vue"),
+      meta: {
+        title: "เกี่ยวกับเรา",
+      },
+    },
   ],
 });
 
