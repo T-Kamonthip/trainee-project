@@ -160,7 +160,6 @@ import ArrowLeft from "@primeicons/vue/arrow-left";
 const router = useRouter();
 const toast = useToast();
 
-
 const { cartItems, totalQuantity, subtotal } = CartService;
 
 // เพิ่มจำนวนสินค้า
@@ -187,7 +186,7 @@ const removeItem = (item) => {
 
 // กลับไปหน้าเลือกซื้อสินค้า
 const goToProducts = () => {
-  router.push({ name: "page1" });
+  router.push({ name: "Product" });
 };
 
 // ดำเนินการชำระเงิน
