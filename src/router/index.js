@@ -14,9 +14,9 @@ const router = createRouter({
       component: () => import("../views/example.vue"),
     },
     {
-      path: "/palm",
-      name: "Palm",
-      component: () => import("../views/Palm/palm.vue"),
+      path: "/login",
+      name: "Login",
+      component: () => import("../views/Palm/login.vue"),
       meta: {
         title: "เข้าสู่ระบบ",
       },
@@ -27,9 +27,9 @@ const router = createRouter({
       component: () => import("../views/chart.vue"),
     },
     {
-      path: "/page1",
-      name: "page1",
-      component: () => import("../views/Palm/page1.vue"),
+      path: "/product",
+      name: "Product",
+      component: () => import("../views/Palm/product.vue"),
       meta: {
         title: "หน้าแรก",
       },

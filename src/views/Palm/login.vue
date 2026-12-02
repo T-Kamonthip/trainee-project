@@ -184,7 +184,7 @@ const loginSuccess = () => {
           detail: "เข้าสู่ระบบสำเร็จ",
           life: 3000,
         });
-        router.push({ name: "page1" });
+        router.push({ name: "Product" });
       } else {
         password.value = "";
       }
