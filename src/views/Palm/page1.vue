@@ -1,4 +1,6 @@
 <template>
+  <Navbar />
+  <Toast />
   <div class="product-container">
     <!-- แสดง Skeleton ระหว่างโหลดข้อมูล -->
     <div v-if="loading" class="skeleton-container">
@@ -86,8 +88,11 @@
                   </Button>
 
                   <Button
-                    :disabled="item.inventoryStatus === 'OUTOFSTOCK'"
                     class="buy-button"
+                    severity="success"
+                    variant="outlined"
+                    @click="show(item)"
+                    :disabled="item.inventoryStatus === 'OUTOFSTOCK'"
                   >
                     <ShoppingCart :size="14" />
                     Buy Now
@@ -110,10 +115,15 @@ import Skeleton from "primevue/skeleton";
 import DataView from "primevue/dataview";
 import Tag from "primevue/tag";
 import Button from "primevue/button";
+import Toast from "primevue/toast";
 
 import Heart from "@primeicons/vue/heart";
 import ShoppingCart from "@primeicons/vue/shopping-cart";
 import StarFill from "@primeicons/vue/star-fill";
+import Navbar from "../../components/์Navbar.vue";
+
+import "@/components/์Navbar.vue";
+import { useToast } from "primevue";
 
 // ตัวแปรเก็บข้อมูลสินค้า
 const products = ref([]);
@@ -123,6 +133,18 @@ const loading = ref(true);
 
 // ข้อความแจ้งเตือนเมื่อเกิดข้อผิดพลาด
 const error = ref("");
+
+const toast = useToast();
+
+// แสดงข้อความแจ้งเตือนตามสินค้าที่เลือก
+const show = (item) => {
+  toast.add({
+    severity: "success",
+    summary: "เพิ่มสินค้าลงตะกร้าสำเร็จ",
+    detail: `${item.name} ถูกเพิ่มลงตะกร้าสินค้าแล้ว`,
+    life: 3000,
+  });
+};
 
 // โหลดข้อมูลสินค้าเมื่อเปิดหน้าเว็บ
 onMounted(async () => {

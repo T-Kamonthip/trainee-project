@@ -16,6 +16,7 @@ import Knob from "primevue/knob";
 import InputPassword from "primevue/inputpassword";
 import Skeleton from "primevue/skeleton";
 import DataView from "primevue/dataview";
+import Toolbar from "primevue/toolbar";
 
 import Card from "primevue/card";
 import Select from "primevue/select";
@@ -39,7 +40,7 @@ app.component("ToggleSwitch", ToggleSwitch);
 app.component("Listbox", Listbox);
 app.component("Rating", Rating);
 app.component("DataView", DataView);
-
+app.component("Toolbar", Toolbar);
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);

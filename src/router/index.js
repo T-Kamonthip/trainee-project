@@ -17,6 +17,9 @@ const router = createRouter({
       path: "/palm",
       name: "Palm",
       component: () => import("../views/Palm/palm.vue"),
+      meta: {
+        title: "เข้าสู่ระบบ",
+      },
     },
     {
       path: "/chart",
@@ -27,9 +30,23 @@ const router = createRouter({
       path: "/page1",
       name: "page1",
       component: () => import("../views/Palm/page1.vue"),
+      meta: {
+        title: "หน้าแรก",
+      },
     },
-    {},
+    {
+      path: "/shopping",
+      name: "shopping",
+      component: () => import("../views/Palm/shoppingCart.vue"),
+      meta: {
+        title: "ตะกร้าสินค้า",
+      },
+    },
   ],
+});
+
+router.afterEach((to) => {
+  document.title = `${to.meta.title || "หน้าแรก"} | Gaming Store`;
 });
 
 export default router;
