@@ -1,0 +1,130 @@
+.route-lab {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 64px) max(20px, calc((100% - 1080px) / 2));
+  background: #f1f5f9;
+  color: #182838;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+
+.route-lab__header {
+  margin-bottom: 24px;
+}
+
+.route-lab h1 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.route-lab h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.route-lab p {
+  margin: 0;
+  color: #46596c;
+}
+
+.route-lab code {
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.route-lab__header a {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #074c53;
+}
+
+.route-lab__path,
+.route-lab pre {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #e2eaf2;
+}
+
+.route-lab__path {
+  margin-top: 16px;
+}
+
+.route-lab pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.route-lab__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.route-lab__card,
+.route-lab__reply {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #cdd8e2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.route-lab__reply {
+  margin-bottom: 16px;
+  border-color: #99cfc9;
+  background: #e9f8f4;
+  overflow-wrap: anywhere;
+}
+
+.route-lab label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.route-lab input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #8c9fb1;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.route-lab .route-lab__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.route-lab button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #075960;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.route-lab button:hover {
+  background: #06464b;
+}
+
+.route-lab__return {
+  max-width: 460px;
+  margin-top: 16px;
+}

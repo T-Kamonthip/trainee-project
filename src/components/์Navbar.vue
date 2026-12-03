@@ -93,18 +93,18 @@ const router = useRouter();
 const { totalQuantity } = CartService;
 
 const goToMain = () => {
-  router.push("/product");
+  router.push({ name: "product" });
 };
 
 const goToShoppingCart = () => {
-  router.push("/shopping");
+  router.push({ name: "shopping" });
 };
 
 const goToLogout = () => {
-  router.push("/login");
+  router.push({ name: "login" });
 };
 
 const goToAbout = () => {
-  router.push("/about");
+  router.push({ name: "about" });
 };
 </script>
