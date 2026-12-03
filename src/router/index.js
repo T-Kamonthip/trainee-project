@@ -59,7 +59,7 @@ const router = createRouter({
     {
       path: "/ex_1",
       name: "ex_1",
-      component: () => import("../views/Palm/ex_1/number_odd.vue"),
+      component: () => import("../views/Palm/ex_1/number_mom.vue"),
     },
   ],
 });
