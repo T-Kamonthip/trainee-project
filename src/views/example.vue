@@ -1,3 +1,4 @@
+
 <template>
   <h1>Another Example View</h1>
   <div v-if="color == 'red'">RED</div>
