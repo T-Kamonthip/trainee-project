@@ -56,6 +56,11 @@ const router = createRouter({
       name: "drawer",
       component: () => import("../views/chart/drawer.vue"),
     },
+    {
+       path: "/chart/ex1",
+      name: "ex1",
+      component: () => import("../views/chart/Ex1/numbermom.vue"),
+    }
   ],
 });
 
