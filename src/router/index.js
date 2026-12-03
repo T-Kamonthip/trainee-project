@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+import emptyLayout from "../component/layout/emptyLayout.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -43,8 +44,19 @@ const router = createRouter({
     // Chart
     {
       path: "/chart",
-      name: "chart",
-      component: () => import("../views/chart/chart.vue"),
+      component: emptyLayout,
+      children: [
+        {
+          path: "",
+          name: "chart",
+          component: () => import("../views/chart/chart.vue"),
+        },
+        {
+          path: "ex1",
+          name: "ex1",
+          component: () => import("../views/chart/Ex1/numbermom.vue"),
+        },
+      ],
     },
     {
       path: "/login_c",
@@ -56,11 +68,6 @@ const router = createRouter({
       name: "drawer",
       component: () => import("../views/chart/drawer.vue"),
     },
-    {
-       path: "/chart/ex1",
-      name: "ex1",
-      component: () => import("../views/chart/Ex1/numbermom.vue"),
-    }
   ],
 });
 

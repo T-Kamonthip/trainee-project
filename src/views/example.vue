@@ -20,12 +20,19 @@
   <div>
     <cardExample :msg="'Hello from Example View!'" :count="count" @update-color="handleUpdateColor" />
   </div>
+
+  <div style="margin-top: 20px;">
+    <Button @click="goTo()">Go to Main</Button>
+  </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 
 import cardExample from "./card-example.vue";
+
+const router = useRouter();
 
 const color = ref("red");
 
@@ -37,10 +44,6 @@ const colors = ref([
   { id: 5, name: "purple" },
   { id: 6, name: "pink" },
 ]);
-
-const handleUpdateColor = (newColor) => {
-  color.value = newColor;
-};
 
 const newColors = ref([])
 const filteredColors = ref([])
@@ -61,6 +64,16 @@ onMounted(() => {
   console.log("newColors:", newColors.value)
   console.log("filteredColors:", filteredColors.value)
 });
+
+const handleUpdateColor = (newColor) => {
+  color.value = newColor;
+};
+
+const goTo = () => {
+  router.push({ name: "Home", query: {id: 123, color: "red"} });
+};
+
+// watch, computed
 </script>
 
 <style></style>

@@ -22,16 +22,20 @@
 
 <script setup>
 import { ref, onMounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
 
 const router = useRouter();
+const route = useRoute();
 
 const message = ref("Hello world!");
 const name = ref("");
 const count = ref(0);
 
+const paramsId = route.query.id;
+
 onMounted(() => {
   message.value = "Mounted! You can enter your name and click the button.";
+  console.log("Route params:", paramsId);
 });
 
 const handleClick = () => {
