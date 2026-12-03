@@ -1,5 +1,8 @@
 <template>
-  <Toolbar class="main-navbar">
+  <Toolbar
+    class="main-navbar"
+    :class="{ 'navbar-mobile-search': showSearchOnMobile }"
+  >
     <template #start>
       <div class="navbar-start">
         <!-- โลโก้เว็บไซต์ -->
@@ -31,7 +34,12 @@
             <Search />
           </InputIcon>
 
-          <InputText placeholder="ค้นหาสินค้า..." />
+          <InputText
+            v-model="searchTerm"
+            type="search"
+            aria-label="ค้นหาชื่อสินค้า"
+            placeholder="ค้นหาสินค้า..."
+          />
         </IconField>
 
         <!-- ตะกร้าสินค้า -->
@@ -75,6 +83,11 @@ import InputText from "primevue/inputtext";
 import { useRouter } from "vue-router";
 import { CartService } from "@/services/CartService";
 
+defineProps({
+  showSearchOnMobile: Boolean,
+});
+
+const searchTerm = defineModel("searchTerm", { type: String });
 const router = useRouter();
 
 const { totalQuantity } = CartService;
