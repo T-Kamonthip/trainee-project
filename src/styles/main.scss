@@ -1,14 +1,13 @@
-@import "_variables";
-@import "_palm";
-@import "_popup";
-@import "_loginCards";
-@import "_page1";
-@import "_Navbar";
-@import "_shoppingCart";
-@import "_aboutme";
-@import "_chart";
-@import "_drawer";
-@import "primeicons/primeicons.css";
+@use "variables" as *;
+@use "palm";
+@use "popup";
+@use "loginCards";
+@use "page1";
+@use "Navbar";
+@use "shoppingCart";
+@use "aboutme";
+@use "chart";
+@use "drawer";
 
 html,
 body,

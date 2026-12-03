@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import "primeicons/primeicons.css";
 import "./styles/main.scss";
 import App from "./App.vue";
 import router from "./router";
