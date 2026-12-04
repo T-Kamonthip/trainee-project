@@ -11,8 +11,8 @@
 </template>
 
 <script setup>
-import AppDrawer from '../../../component/AppDrawer.vue'
 // ---------- import ----------
+import AppDrawer from '../../../component/AppDrawer.vue'
 import { ref } from 'vue'
 import Child from './child.vue'
 

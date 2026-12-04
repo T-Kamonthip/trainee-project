@@ -1,12 +1,17 @@
 <template>
-  <div class="bar_darwer">
-    <button type="button" class="menu-btn" @click="drawerVisible = true">
-      <Bars :size="24" />
+  <div class="shop-bar">
+    <button type="button" class="shop-bar-menu" aria-label="เปิดเมนู" @click="drawerVisible = true">
+      <Bars :size="22" />
     </button>
-    <span class="bar-title">Shop</span>
-    <button type="button" class="menu-btn shop-cart-btn" @click="cartVisible = true">
-      <ShoppingCart :size="24" />
-      <span v-if="totalQuantity" class="shop-cart-badge">{{ totalQuantity }}</span>
+
+    <div class="shop-bar-brand">
+      <span class="shop-bar-logo"><Prime /></span>
+      <span class="shop-bar-name">Gaming Store</span>
+    </div>
+
+    <button type="button" class="shop-bar-cart" aria-label="ตะกร้าสินค้า" @click="cartVisible = true">
+      <ShoppingCart :size="22" />
+      <span v-if="totalQuantity" class="shop-bar-badge">{{ totalQuantity }}</span>
     </button>
   </div>
 
@@ -125,6 +130,7 @@
 import { ref, onMounted } from "vue";
 import DataView from "primevue/dataview";
 import Bars from "@primeicons/vue/bars";
+import Prime from "@primeicons/vue/prime";
 import AppDrawer from "../../component/AppDrawer.vue";
 import Drawer from "primevue/drawer";
 import Dialog from "primevue/dialog";
@@ -140,6 +146,10 @@ import CreditCard from "@primeicons/vue/credit-card";
 import { ChartProductService } from "@/services/chartproduct";
 import { CartService } from "@/services/CartService";
 
+// ---------- ของที่ import มา ----------
+const toast = useToast();
+const { cartItems, totalQuantity, subtotal } = CartService;
+
 // ---------- ตัวแปรทั่วไป ----------
 const products = ref([]);
 const loading = ref(true);
@@ -148,10 +158,15 @@ const cartVisible = ref(false);
 const checkoutVisible = ref(false);
 const payMethod = ref("");
 const payMethods = ["โอนผ่านธนาคาร", "บัตรเครดิต/เดบิต", "พร้อมเพย์", "เก็บเงินปลายทาง"];
-const toast = useToast();
-const { cartItems, totalQuantity, subtotal } = CartService;
 
-// ---------- ตะกร้า ----------
+// ---------- onMounted ----------
+onMounted(async () => {
+  products.value = await ChartProductService.getProducts();
+  loading.value = false;
+});
+
+// ---------- function ทั่วไป ----------
+// ตะกร้า
 // จำนวนคงเหลือ = สต็อก - จำนวนที่อยู่ในตะกร้า
 const remaining = (item) => {
   const inCart = cartItems.value.find((p) => p.id === item.id);
@@ -168,7 +183,7 @@ const addToCart = (item) => {
   });
 };
 
-// ---------- ชำระเงิน ----------
+// ชำระเงิน
 const openCheckout = () => {
   payMethod.value = "";
   cartVisible.value = false;
@@ -197,10 +212,4 @@ const confirmCheckout = () => {
     life: 3000,
   });
 };
-
-// ---------- โหลดข้อมูลสินค้า ----------
-onMounted(async () => {
-  products.value = await ChartProductService.getProducts();
-  loading.value = false;
-});
 </script>

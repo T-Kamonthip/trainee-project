@@ -4,6 +4,7 @@
 </template>
 
 <script setup>
+// ---------- import ----------
 import { computed } from 'vue'
 
 // ---------- Props ----------

@@ -121,8 +121,8 @@
 </template>
 
 <script setup>
-import AppDrawer from '../../component/AppDrawer.vue'
 // ---------- import ----------
+import AppDrawer from '../../component/AppDrawer.vue'
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import Minus from '@primeicons/vue/minus';

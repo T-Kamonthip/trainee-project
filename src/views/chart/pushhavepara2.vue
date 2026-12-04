@@ -75,8 +75,8 @@
 </template>
 
 <script setup>
-import AppDrawer from '../../component/AppDrawer.vue'
 // ---------- import ----------
+import AppDrawer from '../../component/AppDrawer.vue'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
