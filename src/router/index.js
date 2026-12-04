@@ -39,7 +39,7 @@ const router = createRouter({
           meta: { title: "เกี่ยวกับเรา" },
         },
         {
-          path: "product",
+          path: "product/",
           name: "Product",
           component: () => import("../views/Palm/product.vue"),
           meta: { title: "เกี่ยวกับเรา" },
@@ -60,7 +60,7 @@ const router = createRouter({
       component: () => import("../views/Palm/ex_2/sendPath2.vue"),
       meta: { title: "ข้อมูลที่ได้รับ" },
     },
- 
+
     // Chart
     {
       path: "/chart",
@@ -76,7 +76,7 @@ const router = createRouter({
           name: "ex1",
           component: () => import("../views/chart/Ex1/numbermom.vue"),
         },
-         {
+        {
           path: "login_c",
           name: "login",
           component: () => import("../views/chart/login_c.vue"),
@@ -143,7 +143,6 @@ const router = createRouter({
         },
       ],
     },
-   
   ],
 });
 
