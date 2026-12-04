@@ -54,6 +54,16 @@ const router = createRouter({
           name: "sendPath2",
           component: () => import("../views/Palm/ex_2/sendPath2.vue"),
         },
+        {
+          path: "productList",
+          name: "ProductList",
+          component: () => import("../views/Palm/ex_2/productList.vue"),
+        },
+        {
+          path: "productDetail/:id",
+          name: "ProductDetail",
+          component: () => import("../views/Palm/ex_2/productDetail.vue"),
+        },
       ],
     },
 
