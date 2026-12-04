@@ -122,6 +122,8 @@ import EyeSlash from "@primeicons/vue/eye-slash";
 import Lock from "@primeicons/vue/lock";
 
 const router = useRouter();
+const confirm = useConfirm();
+const toast = useToast();
 
 // กำหนดตัวแปรสำหรับเข้าสู่ระบบ
 const username = ref("");
@@ -133,20 +135,6 @@ const mask = ref(true);
 
 // กำหนดค่าเริ่มต้นของ Knob
 const value = ref(0);
-
-const confirm = useConfirm();
-const toast = useToast();
-
-// เปลี่ยนสีพื้นหลังตามค่า Knob
-watch(
-  value,
-  (newValue) => {
-    const hue = 200 - (newValue * 200) / 100;
-
-    document.body.style.backgroundColor = `hsl(${hue}, 80%, 70%)`;
-  },
-  { immediate: true },
-);
 
 // ฟังก์ชันเข้าสู่ระบบ
 const loginSuccess = () => {
@@ -201,4 +189,15 @@ const loginSuccess = () => {
     },
   });
 };
+
+// เปลี่ยนสีพื้นหลังตามค่า Knob
+watch(
+  value,
+  (newValue) => {
+    const hue = 200 - (newValue * 200) / 100;
+
+    document.body.style.backgroundColor = `hsl(${hue}, 80%, 70%)`;
+  },
+  { immediate: true },
+);
 </script>
