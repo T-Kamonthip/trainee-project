@@ -39,27 +39,24 @@ const router = createRouter({
           meta: { title: "เกี่ยวกับเรา" },
         },
         {
-          path: "product",
+          path: "product/",
           name: "Product",
           component: () => import("../views/Palm/product.vue"),
           meta: { title: "เกี่ยวกับเรา" },
         },
+        {
+          path: "sendPath1/",
+          name: "sendPath1",
+          component: () => import("../views/Palm/ex_2/sendPath1.vue"),
+        },
+        {
+          path: "sendPath2/:id?",
+          name: "sendPath2",
+          component: () => import("../views/Palm/ex_2/sendPath2.vue"),
+        },
       ],
     },
 
-    {
-      path: "/ex_2",
-      name: "PalmSendPath1",
-      component: () => import("../views/Palm/ex_2/sendPath1.vue"),
-      meta: { title: "ทดลองส่งข้อมูล" },
-    },
-    {
-      path: "/ex_2/receive/:id?",
-      name: "PalmSendPath2",
-      component: () => import("../views/Palm/ex_2/sendPath2.vue"),
-      meta: { title: "ข้อมูลที่ได้รับ" },
-    },
- 
     // Chart
     {
       path: "/chart",
@@ -75,7 +72,7 @@ const router = createRouter({
           name: "ex1",
           component: () => import("../views/chart/Ex1/numbermom.vue"),
         },
-         {
+        {
           path: "login_c",
           name: "login",
           component: () => import("../views/chart/login_c.vue"),
@@ -130,7 +127,6 @@ const router = createRouter({
         },
       ],
     },
-   
   ],
 });
 
