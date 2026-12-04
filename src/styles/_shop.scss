@@ -1,0 +1,339 @@
+@use "variables" as *;
+
+
+
+.shop {
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  min-height: calc(100vh - 70px); // 100vh - แถบด้านบน
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #3f3f46;
+
+  // ให้ DataView เต็มจอทั้งกว้างและสูง
+  .p-dataview {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+  }
+
+  .p-dataview-content {
+    width: 100%;
+    background: transparent;
+  }
+
+  .p-paginator {
+    background: transparent;
+  }
+
+  &-title {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: $white;
+  }
+
+  &-status {
+    text-align: center;
+    color: #a1a1aa;
+  }
+
+  &-grid {
+    display: grid;
+    // จำนวนคอลัมน์ต้องหาร 12 ลงตัว (12 ชิ้น/หน้า) แถวสุดท้ายจะได้เต็ม
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (min-width: 700px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 1000px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: 1400px) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    gap: 1.25rem;
+  }
+
+  &-card {
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    overflow: hidden;
+    background: $white;
+
+    &-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    &-body {
+      padding: 0.9rem;
+    }
+
+    &-category {
+      font-size: 0.8rem;
+      color: #3f3f46;
+    }
+
+    &-name {
+      margin: 0.25rem 0;
+    }
+
+    &-desc {
+      font-size: 0.85rem;
+      color: #18181b;
+      min-height: 2.6em;
+    }
+
+    &-qty {
+      margin: 0 0 0.5rem;
+      font-size: 0.8rem;
+      color: #18181b;
+    }
+
+    &-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    &-buy {
+      width: 100%;
+      position: static; // กัน .p-button ใน main.scss ที่เป็น fixed
+      height: auto;
+      font-size: 0.9rem;
+      gap: 0.4rem;
+    }
+
+    &-price {
+      font-weight: 700;
+    }
+
+    &-stock {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      color: $white;
+
+      &.instock { background: #22c55e; }
+      &.lowstock { background: #f59e0b; }
+      &.outofstock { background: #ef4444; }
+    }
+  }
+}
+
+// แถบด้านบน (หน้าตาเหมือน Navbar ของหน้าอื่น)
+.shop-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 70px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: $navbar-bg;
+  border-bottom: 1px solid $navbar-border;
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+
+  &-menu,
+  &-cart {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: $navbar-secondary;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: $navbar-hover;
+      color: $navbar-text;
+    }
+  }
+
+  &-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+  }
+
+  &-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background-color: #10b981;
+    color: $white;
+    border-radius: 10px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: $navbar-text;
+  }
+
+  &-cart {
+    margin-left: auto;
+  }
+
+  &-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: #10b981;
+    color: $white;
+    font-size: 0.7rem;
+    line-height: 18px;
+    text-align: center;
+  }
+}
+
+// Drawer ตะกร้า (render ไว้ที่ body จึงอยู่นอก .shop)
+.shop-cart {
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+
+  // กัน .p-button แบบ fixed ใน main.scss
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 0.85rem;
+  }
+
+  &-empty {
+    text-align: center;
+    color: #52525b;
+    margin-top: 2rem;
+  }
+
+  &-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  &-img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  &-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &-name {
+    font-weight: 600;
+  }
+
+  &-price {
+    font-size: 0.85rem;
+    color: #52525b;
+  }
+
+  &-qty {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  &-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  &-total {
+    font-weight: 700;
+  }
+
+  &-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  &-checkout {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  &-clear {
+    width: 100%;
+  }
+}
+
+// Dialog ยืนยันชำระเงิน (render ไว้ที่ body)
+.shop-checkout {
+  width: 24rem;
+  max-width: 95vw;
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+
+  // กัน .p-button แบบ fixed ใน main.scss
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 0.9rem;
+  }
+
+  &-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.3rem 0;
+  }
+
+  &-total {
+    margin-top: 0.4rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid #e4e4e7;
+    font-size: 1.1rem;
+  }
+
+  &-label {
+    display: block;
+    margin: 1rem 0 0.4rem;
+    font-weight: 500;
+  }
+
+  &-select {
+    width: 100%;
+  }
+}

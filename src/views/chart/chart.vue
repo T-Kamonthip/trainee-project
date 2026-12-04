@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
     <div>
         <div :class="theme">
             <p class="title">Organization Chart By Chart</p>
@@ -121,6 +122,7 @@
 
 <script setup>
 // ---------- import ----------
+import AppDrawer from '../../component/AppDrawer.vue'
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import Minus from '@primeicons/vue/minus';

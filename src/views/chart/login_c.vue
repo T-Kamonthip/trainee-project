@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
   <div class="container-login">
     <div class="login-box">
       <h1 class="login-title">Login</h1>
@@ -36,7 +37,6 @@
       </form>
     </div>
 
-    <!-- popup ล็อกอินสำเร็จ -->
     <div v-if="showPopup" class="popup-overlay">
       <div class="popup-box">
         <h2>ล็อกอินสำเร็จ</h2>
@@ -49,6 +49,7 @@
 
 <script setup>
 // ---------- import ----------
+import AppDrawer from '../../component/AppDrawer.vue'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
