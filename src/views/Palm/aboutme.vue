@@ -150,6 +150,6 @@ const technologies = [
 ];
 
 const goToProducts = () => {
-  router.push({ name: "product" });
+  router.push({ name: "Product" });
 };
 </script>
