@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
   <div class="mom">
     <div class="form">
       <input class="box-black input" v-model.number="num" type="number" min="1" max="100" placeholder="กรอกตัวเลข 1-100" @keyup.enter="send" />
@@ -10,6 +11,7 @@
 </template>
 
 <script setup>
+import AppDrawer from '../../../component/AppDrawer.vue'
 // ---------- import ----------
 import { ref } from 'vue'
 import Child from './child.vue'

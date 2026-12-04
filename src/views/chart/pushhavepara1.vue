@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
   <div class="pushhavepara1">
     <h1 class="pushhavepara1-title">pushhavepara1 (ฝั่งส่งค่า)</h1>
 
@@ -60,6 +61,7 @@
 </template>
 
 <script setup>
+import AppDrawer from '../../component/AppDrawer.vue'
 // ---------- import ----------
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'

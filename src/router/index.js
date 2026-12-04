@@ -44,6 +44,7 @@ const router = createRouter({
           component: () => import("../views/Palm/product.vue"),
           meta: { title: "เกี่ยวกับเรา" },
         },
+        
       ],
     },
 
@@ -127,6 +128,18 @@ const router = createRouter({
             params: { id: to.params.id },
             query: { ...to.query, from: "redirect" },
           }),
+        },
+        {
+          path: "plus_c",
+          name: "plus_c",
+          component: () => import("../views/chart/Ex1/plus_c.vue"),
+          meta: { title: "child" },
+        },
+        {
+          path: "plus_m",
+          name: "plus_m",
+          component: () => import("../views/chart/Ex1/plus_m.vue"),
+          meta: { title: "Mom" },
         },
       ],
     },

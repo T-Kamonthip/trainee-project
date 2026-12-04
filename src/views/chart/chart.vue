@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
     <div>
         <div :class="theme">
             <p class="title">Organization Chart By Chart</p>
@@ -120,6 +121,7 @@
 </template>
 
 <script setup>
+import AppDrawer from '../../component/AppDrawer.vue'
 // ---------- import ----------
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';

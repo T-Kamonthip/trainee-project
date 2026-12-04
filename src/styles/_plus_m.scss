@@ -1,0 +1,50 @@
+
+$plus-m-container-width: 900px;
+$plus-m-container-height: 480px;
+$plus-m-input-width: 750px;
+$plus-m-input-height: 100px;
+
+.plus_mom {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.container-plus-m {
+    flex: 0 0 $plus-m-container-width; 
+    width: $plus-m-container-width;
+    min-width: $plus-m-container-width;
+    height: $plus-m-container-height;
+    box-sizing: border-box;
+    background-color: aqua !important;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.box-number1 {
+    flex: 0 0 auto;
+    width: $plus-m-input-width;
+    min-width: $plus-m-input-width;
+    height: $plus-m-input-height;
+    margin: 0;
+    box-sizing: border-box;
+    font-size: 5rem;
+}
+
+.equal-total {
+    align-self: flex-start; // ชิดซ้ายของกรอบ
+    margin: 0;
+    padding-left: 16px;
+    font-size: 5rem;
+}
+
+.btn-back {
+    margin: 12px;
+    padding: 8px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}

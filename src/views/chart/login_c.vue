@@ -1,4 +1,5 @@
 <template>
+  <AppDrawer />
   <div class="container-login">
     <div class="login-box">
       <h1 class="login-title">Login</h1>
@@ -48,6 +49,7 @@
 </template>
 
 <script setup>
+import AppDrawer from '../../component/AppDrawer.vue'
 // ---------- import ----------
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
