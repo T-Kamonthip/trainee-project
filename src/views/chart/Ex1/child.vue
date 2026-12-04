@@ -12,10 +12,13 @@
 </template>
 
 <script setup>
+// ---------- import ----------
 import { computed } from 'vue'
 
+// ---------- Props ----------
 const props = defineProps(['numbers'])
 
+// ---------- computed ----------
 const evens = computed(() => props.numbers.filter((n) => n % 2 === 0))
 const odds = computed(() => props.numbers.filter((n) => n % 2 !== 0))
 </script>

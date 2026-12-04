@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+// ---------- import ----------
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import Drawer from 'primevue/drawer'
@@ -36,8 +37,10 @@ import Home from '@primeicons/vue/home'
 import ChartBar from '@primeicons/vue/chart-bar'
 import SignIn from '@primeicons/vue/sign-in'
 
+// ---------- ของที่ import มา ----------
 const router = useRouter()
 
+// ---------- ตัวแปรทั่วไป ----------
 const visible = ref(false)
 
 const menuItems = [
@@ -46,6 +49,7 @@ const menuItems = [
   { label: 'Login', name: 'login', icon: SignIn }
 ]
 
+// ---------- function ทั่วไป ----------
 function goTo(name) {
   visible.value = false
   router.push({ name })

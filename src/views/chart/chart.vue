@@ -120,15 +120,19 @@
 </template>
 
 <script setup>
+// ---------- import ----------
 import { ref, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import Minus from '@primeicons/vue/minus';
 import Plus from '@primeicons/vue/plus';
 import Divider from 'primevue/divider';
 import Panel from 'primevue/panel';
+
+// ---------- ของที่ import มา ----------
 const router = useRouter();
 
-// ---------- Organization chart ----------
+// ---------- ตัวแปรทั่วไป ----------
+// Organization chart
 const data = ref([
     {
         key: '0',
@@ -155,20 +159,15 @@ const data = ref([
 ]);
 
 const collapsedKeys = ref({});
-const expandAll = () => (collapsedKeys.value = {});
-const collapseAll = () => (collapsedKeys.value = { '0': true });
 
-// ---------- Theme ----------
+// Theme
 const checked = ref(false);
-const theme = computed(() =>
-    checked.value ? 'c_body c_body-blue' : 'c_body c_body-green'
-);
 
-// ---------- Rating ----------
+// Rating
 const value1 = ref(5);
 const value2 = ref(5);
 
-// ---------- Listbox ----------
+// Listbox
 const selectedCity = ref();
 const cities = ref([
     { name: 'New York', code: 'NY' },
@@ -178,7 +177,7 @@ const cities = ref([
     { name: 'Paris', code: 'PRS' }
 ]);
 
-// ---------- Select / Calculator ----------
+// Select / Calculator
 const selectedOpa = ref('');
 const oparator = ref([
     { label: '+', value: '+' },
@@ -188,6 +187,20 @@ const oparator = ref([
 ]);
 const num1 = ref(0);
 const num2 = ref(0);
+const isLocked = ref(false);
+
+// ---------- function ทั่วไป ----------
+const expandAll = () => (collapsedKeys.value = {});
+const collapseAll = () => (collapsedKeys.value = { '0': true });
+
+const back = () => router.push({ name: 'Home' });
+
+const GoTOLogin = () => router.push({ name: 'login' });
+
+// ---------- computed ----------
+const theme = computed(() =>
+    checked.value ? 'c_body c_body-blue' : 'c_body c_body-green'
+);
 
 const result = computed(() => {
     switch (selectedOpa.value) {
@@ -203,11 +216,7 @@ const result = computed(() => {
             return '';
     }
 });
-const isLocked = ref(false);
 
-// ---------- Navigation ----------
-const back = () => router.push({ name: 'Home' });
+// ---------- watch ----------
 
-// ---------- Navigation  Login ----------
-const GoTOLogin = () => router.push({ name: 'login' });
 </script>

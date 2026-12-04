@@ -40,7 +40,7 @@ const router = createRouter({
       component: () => import("../views/Palm/aboutme.vue"),
       meta: { title: "เกี่ยวกับเรา" },
     },
-
+ 
     // Chart
     {
       path: "/chart",
@@ -56,18 +56,62 @@ const router = createRouter({
           name: "ex1",
           component: () => import("../views/chart/Ex1/numbermom.vue"),
         },
+         {
+          path: "login_c",
+          name: "login",
+          component: () => import("../views/chart/login_c.vue"),
+        },
+        {
+          path: "drawer",
+          name: "drawer",
+          component: () => import("../views/chart/drawer.vue"),
+        },
+        // จำลอง route แบบมี parameter: pushhavepara1 = ฝั่งส่ง, pushhavepara2 = ฝั่งรับ
+        {
+          path: "pushhavepara1",
+          name: "pushhavepara1",
+          component: () => import("../views/chart/pushhavepara1.vue"),
+        },
+        {
+          path: "pushhavepara2/:id?",
+          name: "pushhavepara2",
+          component: () => import("../views/chart/pushhavepara2.vue"),
+        },
+        // params หลายตัว
+        {
+          path: "pushhavepara2/multi/:id/:category",
+          name: "pushhavepara2Multi",
+          component: () => import("../views/chart/pushhavepara2.vue"),
+        },
+        // params แบบ array (ต้องมีอย่างน้อย 1 ค่า)
+        {
+          path: "pushhavepara2/tags/:tags+",
+          name: "pushhavepara2Tags",
+          component: () => import("../views/chart/pushhavepara2.vue"),
+        },
+        // ส่งค่าเข้า component เป็น props
+        {
+          path: "pushhavepara2/props/:id",
+          name: "pushhavepara2Props",
+          component: () => import("../views/chart/pushhavepara2.vue"),
+          props: (route) => ({
+            propsId: route.params.id,
+            propsName: route.query.name,
+          }),
+        },
+        // route เก่า redirect ไปหน้าใหม่ พร้อมเก็บ params / query
+        {
+          path: "pushhavepara2/old/:id",
+          name: "pushhavepara2Old",
+          redirect: (to) => ({
+            name: "pushhavepara2",
+            params: { id: to.params.id },
+            query: { ...to.query, from: "redirect" },
+          }),
+        },
       ],
     },
-    {
-      path: "/login_c",
-      name: "login",
-      component: () => import("../views/chart/login_c.vue"),
-    },
-    {
-      path: "/drawer",
-      name: "drawer",
-      component: () => import("../views/chart/drawer.vue"),
-    },
+   
   ],
 });
 

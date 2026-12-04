@@ -10,12 +10,15 @@
 </template>
 
 <script setup>
+// ---------- import ----------
 import { ref } from 'vue'
 import Child from './child.vue'
 
+// ---------- ตัวแปรทั่วไป ----------
 const num = ref(null)
 const numbers = ref([])
 
+// ---------- function ทั่วไป ----------
 const send = () => {
   if (num.value >= 1 && num.value <= 100) {
     numbers.value.push(num.value)
