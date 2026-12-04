@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Gaming Keyboard",
+    "category": "Keyboard",
+    "price": 1500,
+    "stock": 12,
+    "image": "https://images.unsplash.com/photo-1595225476474-87563907a212?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 2,
+    "name": "Mechanical Keyboard",
+    "category": "Keyboard",
+    "price": 2900,
+    "stock": 8,
+    "image": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 3,
+    "name": "Gaming Mouse",
+    "category": "Mouse",
+    "price": 890,
+    "stock": 25,
+    "image": "https://images.unsplash.com/photo-1629429408209-1f912961dbd8?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 4,
+    "name": "Wireless Mouse",
+    "category": "Mouse",
+    "price": 1990,
+    "stock": 15,
+    "image": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 5,
+    "name": "USB Headset",
+    "category": "Headset",
+    "price": 1200,
+    "stock": 10,
+    "image": "https://resource.logitech.com/w_480,c_limit/content/dam/logitech/en/products/headsets/h390-usb-headset/h390-fit-better.png"
+  },
+  {
+    "id": 6,
+    "name": "Gaming Headset",
+    "category": "Headset",
+    "price": 2490,
+    "stock": 0,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/RGB_gaming_headset_on_desk_with_ambient_lighting.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Monitor 24 inch",
+    "category": "Monitor",
+    "price": 3990,
+    "stock": 6,
+    "image": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 8,
+    "name": "Monitor 27 inch",
+    "category": "Monitor",
+    "price": 6990,
+    "stock": 4,
+    "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=480&fit=max&auto=format"
+  },
+  {
+    "id": 9,
+    "name": "USB-C Hub",
+    "category": "Accessory",
+    "price": 790,
+    "stock": 20,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/USB_C_Hub.png/330px-USB_C_Hub.png"
+  },
+  {
+    "id": 10,
+    "name": "Mouse Pad",
+    "category": "Accessory",
+    "price": 350,
+    "stock": 30,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Mouse_pad_with_usb_ports.jpg/330px-Mouse_pad_with_usb_ports.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Webcam HD",
+    "category": "Accessory",
+    "price": 1290,
+    "stock": 0,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Webcam_on_computer_screen.jpg/330px-Webcam_on_computer_screen.jpg"
+  },
+  {
+    "id": 12,
+    "name": "Wireless Keyboard",
+    "category": "Keyboard",
+    "price": 1790,
+    "stock": 11,
+    "image": "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=480&fit=max&auto=format"
+  }
+]

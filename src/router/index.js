@@ -64,6 +64,11 @@ const router = createRouter({
           name: "ProductDetail",
           component: () => import("../views/Palm/ex_2/productDetail.vue"),
         },
+        {
+          path: "aboutAxios",
+          name: "AboutAxios",
+          component: () => import("../views/Palm/ex_3_axios/about_axios.vue"),
+        },
       ],
     },
 
