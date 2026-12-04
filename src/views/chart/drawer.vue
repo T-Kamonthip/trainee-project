@@ -1,6 +1,5 @@
 <template>
   <div class="drawer-content">
-    <!-- แถบด้านบน -->
     <div class="bar_darwer">
       <button type="button" class="menu-btn" @click="visible = true">
         <Bars :size="24" />
@@ -10,7 +9,6 @@
 
     <p>Drawer Content</p>
 
-    <!-- เมนูเลื่อนออกด้านข้าง (component) -->
     <AppDrawer v-model:visible="visible" :showButton="false" />
   </div>
 </template>

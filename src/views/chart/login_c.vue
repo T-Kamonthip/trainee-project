@@ -37,7 +37,6 @@
       </form>
     </div>
 
-    <!-- popup ล็อกอินสำเร็จ -->
     <div v-if="showPopup" class="popup-overlay">
       <div class="popup-box">
         <h2>ล็อกอินสำเร็จ</h2>

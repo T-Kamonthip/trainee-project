@@ -130,6 +130,12 @@ const router = createRouter({
           }),
         },
         {
+          path: "shop",
+          name: "shop",
+          component: () => import("../views/chart/shop.vue"),
+          meta: { title: "Shop" },
+        },
+        {
           path: "plus_c",
           name: "plus_c",
           component: () => import("../views/chart/Ex1/plus_c.vue"),

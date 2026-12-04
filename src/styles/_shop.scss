@@ -1,0 +1,121 @@
+@use "variables" as *;
+
+
+
+.shop {
+  font-family: "Prompt", "Noto Sans Thai", sans-serif;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  min-height: 90vh; // 100vh - แถบด้านบน (10vh)
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #3f3f46;
+
+  // ให้ DataView เต็มจอทั้งกว้างและสูง
+  .p-dataview {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+  }
+
+  .p-dataview-content {
+    width: 100%;
+    background: transparent;
+  }
+
+  .p-paginator {
+    background: transparent;
+  }
+
+  &-title {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: $white;
+  }
+
+  &-status {
+    text-align: center;
+    color: #a1a1aa;
+  }
+
+  &-grid {
+    display: grid;
+    // จำนวนคอลัมน์ต้องหาร 12 ลงตัว (12 ชิ้น/หน้า) แถวสุดท้ายจะได้เต็ม
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (min-width: 700px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 1000px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (min-width: 1400px) {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    gap: 1.25rem;
+  }
+
+  &-card {
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    overflow: hidden;
+    background: $white;
+
+    &-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    &-body {
+      padding: 0.9rem;
+    }
+
+    &-category {
+      font-size: 0.8rem;
+      color: #3f3f46;
+    }
+
+    &-name {
+      margin: 0.25rem 0;
+    }
+
+    &-desc {
+      font-size: 0.85rem;
+      color: #18181b;
+      min-height: 2.6em;
+    }
+
+    &-qty {
+      margin: 0 0 0.5rem;
+      font-size: 0.8rem;
+      color: #18181b;
+    }
+
+    &-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    &-price {
+      font-weight: 700;
+    }
+
+    &-stock {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 12px;
+      color: $white;
+
+      &.instock { background: #22c55e; }
+      &.lowstock { background: #f59e0b; }
+      &.outofstock { background: #ef4444; }
+    }
+  }
+}

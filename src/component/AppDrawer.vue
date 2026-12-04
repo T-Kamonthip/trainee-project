@@ -38,6 +38,7 @@ import List from '@primeicons/vue/list'
 import Send from '@primeicons/vue/send'
 import Calculator from '@primeicons/vue/calculator'
 import Sitemap from '@primeicons/vue/sitemap'
+import ShoppingCart from '@primeicons/vue/shopping-cart'
 
 // ---------- Props ----------
 // visible: เปิด/ปิด drawer (ใช้ v-model:visible ได้)
@@ -58,6 +59,7 @@ const menuItems = [
   { label: 'Ex1 (numbermom)', name: 'ex1', icon: List },
   { label: 'Plus (plus_m)', name: 'plus_m', icon: Calculator },
   { label: 'pushhavepara1', name: 'pushhavepara1', icon: Send },
+  { label: 'Shop', name: 'shop', icon: ShoppingCart },
   { label: 'Login', name: 'login', icon: SignIn },
 ]
 
