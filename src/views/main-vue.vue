@@ -12,7 +12,7 @@
       @input="handleInput"
     ></InputNumber>
   </div>
-  <div>
+  <div v-if="paramsMode == 'add'">
     <button @click="goToExample" class="btn-red">Go to example</button>
   </div>
   <div>
@@ -32,10 +32,12 @@ const name = ref("");
 const count = ref(0);
 
 const paramsId = route.query.id;
+const paramsMode = route.params.mode;
 
 onMounted(() => {
   message.value = "Mounted! You can enter your name and click the button.";
   console.log("Route params:", paramsId);
+  console.log("Route mode:", paramsMode);
 });
 
 const handleClick = () => {

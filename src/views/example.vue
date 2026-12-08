@@ -1,4 +1,3 @@
-
 <template>
   <h1>Another Example View</h1>
   <div v-if="color == 'red'">RED</div>
@@ -9,7 +8,7 @@
     <div>{{ col.name }}</div>
   </div>
 
-  <div style="margin-top: 20px;">
+  <div style="margin-top: 20px">
     <div v-for="col in newColors" :key="col.id">
       <div>{{ col.colorName }}</div>
     </div>
@@ -18,17 +17,33 @@
   <button @click="count++">Increment Count</button>
 
   <div>
-    <cardExample :msg="'Hello from Example View!'" :count="count" @update-color="handleUpdateColor" />
+    <cardExample
+      :msg="'Hello from Example View!'"
+      :count="count"
+      @update-color="handleUpdateColor"
+    />
   </div>
 
-  <div style="margin-top: 20px;">
+  <div style="margin-top: 20px">
     <Button @click="goTo()">Go to Main</Button>
+  </div>
+
+  <div>
+    <DataTable :value="items">
+      <Column header="หัวข้อโพสต์">
+        <template #body="{ data }">
+          <span class="font-medium">{{ data.title }} ({{ data.userId }})</span>
+        </template>
+      </Column>
+      <Column field="body" header="เนื้อหา"></Column>
+    </DataTable>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
+import axios from "axios";
 
 import cardExample from "./card-example.vue";
 
@@ -45,24 +60,53 @@ const colors = ref([
   { id: 6, name: "pink" },
 ]);
 
-const newColors = ref([])
-const filteredColors = ref([])
+const newColors = ref([]);
+const filteredColors = ref([]);
 
-const count = ref(0)
+const count = ref(0);
+const items = ref([]);
+const id = ref(1);
 
 onMounted(() => {
   newColors.value = colors.value.map((col) => {
     return {
       ...col,
       colorName: col.name.toUpperCase(),
-    }
-  })
+    };
+  });
 
-  filteredColors.value = colors.value.filter((col) => col.name.startsWith("p"))
+  filteredColors.value = colors.value.filter((col) => col.name.startsWith("p"));
 
+  axios
+    .get(`https://jsonplaceholder.typicode.com/posts?userId=${id.value}`)
+    .then((res) => {
+      console.log("API Response:", res.data);
+      items.value = res.data.map((m) => {
+        return {
+          ...m,
+        };
+      });
+    })
+    .catch((err) => {
+      console.error("API Error:", err);
+      items.value = [];
+    });
 
-  console.log("newColors:", newColors.value)
-  console.log("filteredColors:", filteredColors.value)
+  axios
+    .post("https://jsonplaceholder.typicode.com/posts", {
+      title: "My Post",
+      body: "This is the content of my post.",
+      userId: id.value,
+    })
+    .then((res) => {
+      console.log("POST Response:", res.data);
+    })
+    .catch((err) => {
+      console.error("POST Error:", err);
+    });
+
+  console.log("newColors:", newColors.value);
+  console.log("filteredColors:", filteredColors.value);
 });
 
 const handleUpdateColor = (newColor) => {
@@ -70,7 +114,11 @@ const handleUpdateColor = (newColor) => {
 };
 
 const goTo = () => {
-  router.push({ name: "Home", query: {id: 123, color: "red"} });
+  router.push({
+    name: "HomeEx",
+    query: { id: 123, color: "red" },
+    params: { mode: "add" },
+  });
 };
 
 // watch, computed

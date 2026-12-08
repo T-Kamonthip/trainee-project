@@ -4,9 +4,14 @@ import emptyLayout from "../component/layout/emptyLayout.vue";
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    // {
+    //   path: "/home",
+    //   name: "Home",
+    //   component: () => import("../views/main-vue.vue"),
+    // },
     {
-      path: "/home",
-      name: "Home",
+      path: "/home/:mode",
+      name: "HomeEx",
       component: () => import("../views/main-vue.vue"),
     },
     {

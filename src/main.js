@@ -26,6 +26,9 @@ import Skeleton from "primevue/skeleton";
 import DataView from "primevue/dataview";
 import Toolbar from "primevue/toolbar";
 
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+
 import Card from "primevue/card";
 import Select from 'primevue/select';
 import OrganizationChart from 'primevue/organizationchart';
@@ -61,6 +64,9 @@ app.component("Knob", Knob);
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
+
+app.component("DataTable", DataTable);
+app.component("Column", Column);
 
 app.use(ConfirmationService);
 app.use(ToastService);
