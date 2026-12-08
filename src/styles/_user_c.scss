@@ -1,0 +1,301 @@
+$user-primary: #3b82f6;
+$user-text: #0f2a4a;
+$user-muted: #5b7694;
+$user-border: #dbeafe;
+$user-head-bg: #eff6ff;
+
+.user-page {
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 2rem) clamp(0.75rem, 3vw, 1.5rem);
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Sarabun", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(125, 211, 252, 0.55), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(165, 180, 252, 0.45), transparent 45%),
+    linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 50%, #dbeafe 100%);
+
+  &__inner {
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+    font-weight: 700;
+    color: $user-text;
+  }
+
+  &__count {
+    font-size: 0.875rem;
+    color: $user-muted;
+  }
+
+  &__card {
+    background: #ffffff;
+    border: 1px solid $user-border;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+
+    .p-datatable,
+    .p-datatable-table-container {
+      background: #ffffff;
+    }
+
+    .p-datatable-table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .p-datatable-table {
+      width: 100%;
+    }
+
+    .p-datatable-tbody > tr > td,
+    .p-datatable-thead > tr > th {
+      white-space: nowrap;
+    }
+
+    .p-datatable-tbody > tr {
+      background: #ffffff;
+    }
+
+    .p-datatable-tbody > tr > td {
+      background: #ffffff;
+    }
+
+    .p-datatable-tbody > tr:nth-child(even) > td {
+      background: #f5f9ff;
+    }
+
+    .p-datatable-thead > tr > th {
+      background: $user-head-bg;
+      color: #1e3a5f;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid $user-border;
+    }
+
+    .p-datatable-tbody > tr > td {
+      color: #020b1a;
+      font-size: 1.05rem;
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid $user-border;
+    }
+
+    .p-datatable-tbody > tr:hover > td {
+      background: #e0efff;
+    }
+  }
+}
+
+.user-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 1.25rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid $user-border;
+
+  &__title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: $user-text;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__select {
+    min-width: 12rem;
+    max-width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__select {
+      width: 100%;
+    }
+
+    .p-button.user-toolbar__create {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .p-button.user-toolbar__create {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0.7rem 1.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: $user-primary;
+    border-color: $user-primary;
+    color: #000000;
+    box-shadow: 0 4px 12px rgba($user-primary, 0.35);
+
+    &:hover {
+      background: darken($user-primary, 8%);
+      border-color: darken($user-primary, 8%);
+    }
+  }
+}
+
+.user-confirm {
+  width: min(26rem, 92vw);
+  max-width: 92vw;
+  box-sizing: border-box;
+  font-family: "Segoe UI", "Sarabun", system-ui, -apple-system, sans-serif;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+  .p-dialog-header {
+    padding: 1.5rem 1.5rem 0.5rem;
+  }
+
+  .p-dialog-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $user-text;
+  }
+
+  .p-dialog-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem 1.5rem;
+    color: $user-text;
+    box-sizing: border-box;
+    width: 100%;
+
+    .p-confirmdialog-message {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+      color: $user-text;
+    }
+
+    .pi {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 1.4rem;
+    }
+  }
+
+  .p-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0 1.5rem 1.5rem;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    min-width: 6.5rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .p-button-danger {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+
+    &:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+  }
+
+  .p-button-secondary.p-button-outlined {
+    background: #ffffff;
+    border: 1px solid $user-border;
+    color: $user-text;
+
+    &:hover {
+      background: $user-head-bg;
+      border-color: #d1d5db;
+    }
+  }
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 1rem;
+    padding: 0 6px;
+  }
+
+  .p-button {
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  .p-button.p-button-text.p-button-secondary {
+    color: #1e3a5f;
+  }
+
+  .p-button.p-button-text.p-button-contrast {
+    color: #1d4ed8;
+  }
+
+  .p-button.p-button-text.p-button-danger {
+    color: #b91c1c;
+  }
+}
