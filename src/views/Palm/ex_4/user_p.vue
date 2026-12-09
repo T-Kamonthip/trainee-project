@@ -2,103 +2,77 @@
   <main class="directory">
     <div class="directory-toolbar">
       <Button
-        @click="goToAdd"
         class="add-user"
         type="button"
-        icon="pi pi-plus"
-        label="เพิ่มผู้ใช้"
+        icon="pi pi-arrow-left"
+        label="กลับหน้าแรก"
+        @click="$router.push({ name: 'Posts_p' })"
       />
     </div>
-    <section class="directory-card" aria-labelledby="directory-title">
+    <section class="directory-card" aria-labelledby="members-title">
       <header class="directory-header">
-        <span class="directory-icon" aria-hidden="true"
-          ><i class="pi pi-users"></i
-        ></span>
-        <h1 id="directory-title">รายชื่อผู้ใช้</h1>
-        <Select
-          class="user-search"
-          v-model="selectedUser"
-          :options="users"
-          optionLabel="name"
-          dataKey="id"
-          filter
-          filterMatchMode="contains"
-          showClear
-          resetFilterOnClear
-          :placeholder="search || 'ค้นหาผู้ใช้'"
-          aria-label="ค้นหาผู้ใช้"
-          @filter="onSearch"
-          @change="search = ''"
-        />
-        <span v-if="users.length" class="user-count"
-          >{{ filteredUsers.length }} คน</span
+        <i class="pi pi-users directory-icon" aria-hidden="true"></i>
+        <h1 id="members-title">รายชื่อผู้ใช้</h1>
+        <span v-if="!loading && !error" class="user-count"
+          >{{ users.length }} คน</span
         >
       </header>
-      <DataTable :value="filteredUsers" dataKey="id">
+      <DataTable :value="users" dataKey="id" :loading="loading">
         <template #empty>{{
-          error || (search ? "ไม่พบผู้ใช้ที่ตรงกับคำค้น" : "")
+          error || (loading ? "กำลังโหลดรายชื่อ…" : "ยังไม่มีผู้ใช้")
         }}</template>
-        <Column field="name" header="Name" bodyClass="user-name" />
-        <Column field="username" header="Username" />
-        <Column field="email" header="Email" />
-        <Column header="Address">
+        <Column field="name" header="ชื่อ" bodyClass="user-name" />
+        <Column field="username" header="ชื่อผู้ใช้" />
+        <Column field="email" header="อีเมล" />
+        <Column header="รายละเอียด">
           <template #body="{ data }">
-            {{ data.address.street }}, {{ data.address.suite }},
-            {{ data.address.city }} {{ data.address.zipcode }}
-          </template>
-        </Column>
-        <Column header="Actions">
-          <template #body>
             <div class="row-actions">
-              <ButtonText type="button" label="View" icon="pi pi-eye" text />
-              <ButtonText type="button" label="Edit" icon="pi pi-pencil" text />
-              <ButtonText
+              <Button
                 type="button"
-                label="Delete"
-                icon="pi pi-trash"
-                severity="danger"
+                label="ดูรายละเอียด"
+                icon="pi pi-id-card"
                 text
+                @click="goToUserDetail(data.id)"
               />
             </div>
           </template>
         </Column>
       </DataTable>
     </section>
-    <RouterView />
+
+    <RouterView v-slot="{ Component }">
+      <component
+        :is="Component"
+        v-if="Component"
+        :users="users"
+        :loading="loading"
+        :error="error"
+      />
+    </RouterView>
   </main>
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
+import { getAllUsers } from "../../../services/User_p_Service";
 import { useRouter } from "vue-router";
-import { FilterService } from "@primevue/core/api";
-import { getAllUser } from "../../../services/User_p_Service";
 
-const users = ref([]);
-const error = ref("");
-const selectedUser = ref(null);
-const search = ref("");
 const router = useRouter();
+const users = ref([]);
+const loading = ref(true);
+const error = ref("");
 
 onMounted(async () => {
   try {
-    users.value = await getAllUser();
-  } catch (err) {
-    error.value = err.message;
+    users.value = await getAllUsers();
+  } catch {
+    error.value = "โหลดรายชื่อผู้ใช้ไม่สำเร็จ";
+  } finally {
+    loading.value = false;
   }
 });
 
-const goToAdd = () => {
-  router.push({ name: "Add" });
+const goToUserDetail = (id) => {
+  return router.push({ name: "User_Detail", params: { id } });
 };
-
-function onSearch({ value }) {
-  selectedUser.value = null;
-  search.value = value;
-}
-
-const filteredUsers = computed(() => {
-  if (selectedUser.value) return [selectedUser.value];
-  return FilterService.filter(users.value, ["name"], search.value, "contains");
-});
 </script>

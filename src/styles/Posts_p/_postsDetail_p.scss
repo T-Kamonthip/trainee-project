@@ -1,0 +1,116 @@
+@use "theme";
+
+.post-detail {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem) 1rem;
+  color: theme.$ink;
+  overflow-wrap: anywhere;
+
+  .back-button.p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 0.9rem;
+    background: theme.$accent;
+    border-color: theme.$accent;
+    color: white;
+
+    &:not(:disabled):hover {
+      background: theme.$accent-hover;
+      border-color: theme.$accent-hover;
+      color: #fff;
+    }
+  }
+  article {
+    margin-top: 1rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid theme.$border;
+    border-radius: 18px;
+    box-shadow: 0 6px 28px theme.$shadow;
+  }
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.25rem clamp(1rem, 4vw, 1.75rem);
+    background: theme.$gradient;
+    border-bottom: 1px solid theme.$border;
+  }
+  .author-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: theme.$highlight;
+    color: theme.$accent;
+  }
+  .post-author small {
+    display: block;
+    margin-top: 0.15rem;
+    color: theme.$ink;
+  }
+  h1 {
+    margin: 1.4rem clamp(1rem, 4vw, 1.75rem) 0.6rem;
+    font-size: clamp(1.25rem, 3vw, 1.55rem);
+    line-height: 1.35;
+    color: inherit;
+  }
+  .post-body {
+    padding: 0 clamp(1rem, 4vw, 1.75rem) 1.5rem;
+    color: theme.$ink;
+  }
+  .comments {
+    padding: 1rem clamp(1rem, 4vw, 1.75rem);
+  }
+  .post-body,
+  li p {
+    margin: 0;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+  .comments-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.85rem clamp(1.25rem, 4vw, 2rem);
+    border: 0;
+    border-top: 1px solid theme.$border;
+    background: theme.$subtle;
+    color: theme.$accent;
+    font: inherit;
+    cursor: pointer;
+  }
+  .comments-toggle:hover {
+    background: theme.$tint;
+  }
+  .comments-toggle:focus-visible {
+    outline: 2px solid theme.$accent;
+    outline-offset: -3px;
+  }
+  .comments-toggle i:last-child {
+    margin-inline-start: auto;
+  }
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.8rem 1rem;
+    background: theme.$tint;
+    border-radius: 4px 14px 14px;
+  }
+  li small {
+    color: theme.$muted;
+  }
+  h3 {
+    margin: 0.35rem 0;
+    font-size: 1rem;
+  }
+}

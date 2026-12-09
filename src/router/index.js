@@ -24,7 +24,6 @@ const router = createRouter({
     {
       path: "/login",
       component: emptyLayout,
-      meta: { title: "เข้าสู่ระบบ" },
       children: [
         {
           path: "",
@@ -35,19 +34,16 @@ const router = createRouter({
           path: "shopping/",
           name: "shopping",
           component: () => import("../views/Palm/shoppingCart.vue"),
-          meta: { title: "ตะกร้าสินค้า" },
         },
         {
           path: "about/",
           name: "About",
           component: () => import("../views/Palm/aboutme.vue"),
-          meta: { title: "เกี่ยวกับเรา" },
         },
         {
           path: "product/",
           name: "Product",
           component: () => import("../views/Palm/product.vue"),
-          meta: { title: "เกี่ยวกับเรา" },
         },
         {
           path: "sendPath1/",
@@ -75,14 +71,39 @@ const router = createRouter({
           component: () => import("../views/Palm/ex_3_axios/about_axios.vue"),
         },
         {
+          path: "posts_p",
+          name: "Posts_p",
+          component: () => import("../views/Palm/ex_4/posts_p.vue"),
+          children: [
+            {
+              path: "add_p",
+              name: "Add",
+              component: () => import("../views/Palm/ex_4/add_posts_p.vue"),
+            },
+            {
+              path: "editPost_p/:id",
+              name: "EditPost_p",
+              props: true,
+              component: () => import("../views/Palm/ex_4/edit_posts_p.vue"),
+            },
+          ],
+        },
+        {
+          path: "postDetails_p/:id",
+          name: "PostDetails",
+          component: () => import("../views/Palm/ex_4/posts_detail.vue"),
+          props: true,
+        },
+        {
           path: "user_p",
           name: "User_p",
           component: () => import("../views/Palm/ex_4/user_p.vue"),
           children: [
             {
-              path: "add_p",
-              name: "Add",
-              component: () => import("../views/Palm/ex_4/add_user_p.vue"),
+              path: "user_detail/:id",
+              name: "User_Detail",
+              props: true,
+              component: () => import("../views/Palm/ex_4/user_detail.vue"),
             },
           ],
         },
