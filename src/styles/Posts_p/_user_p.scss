@@ -1,3 +1,68 @@
+.post-author-select.p-select {
+  background: #fff;
+  border-color: #9dafc5;
+  .p-select-label {
+    color: #253750;
+  }
+  .p-placeholder {
+    color: #607189;
+  }
+  .p-select-dropdown,
+  .p-select-clear-icon {
+    color: #405571;
+  }
+  &:hover {
+    border-color: #2859a3;
+  }
+  &:focus-within,
+  &.p-select-open {
+    border-color: #2859a3;
+    outline: 2px solid #aaceff;
+  }
+}
+
+.post-author-options.p-select-overlay {
+  background: #fff;
+  color: #253750;
+  border-color: #ccd8e6;
+  .p-select-option {
+    color: #253750;
+  }
+  .p-select-option:hover,
+  .p-select-option.p-focus {
+    background: #edf4ff;
+  }
+  .p-select-option[aria-selected="true"] {
+    background: #dce8f9;
+    color: #233d60;
+  }
+  .p-select-filter {
+    background: #fff;
+    color: #253750;
+    border-color: #9dafc5;
+    &:focus {
+      border-color: #2859a3;
+      outline: 2px solid #aaceff;
+    }
+  }
+}
+
+.post-delete-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  overflow-wrap: anywhere;
+
+  .p-confirmdialog-message {
+    color: #000;
+  }
+
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 0.9rem;
+  }
+}
+
 .directory {
   display: flex;
   flex-direction: column;

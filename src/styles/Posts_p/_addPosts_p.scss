@@ -1,0 +1,65 @@
+.post-editor.p-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  background: #fff;
+}
+.post-editor .p-dialog-header {
+  color: #ffff;
+  background-color: #233d60;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+
+  justify-content: center;
+}
+
+.post-editor .p-dialog-content {
+  padding-top: 1rem;
+}
+.post-editor-fields label {
+  color: #233d60;
+  font-weight: 600;
+}
+.post-editor-fields :is(input, textarea) {
+  background: #fff;
+  color: #253750;
+  border-color: #9dafc5;
+}
+.post-editor-fields :is(input, textarea)::placeholder {
+  color: #607189;
+}
+.post-editor-fields :is(input, textarea):focus {
+  border-color: #2859a3;
+  outline: 2px solid #aaceff;
+}
+
+.post-editor .p-dialog-footer .p-button {
+  color: #fff;
+  background: #2859a3;
+  border-color: #2859a3;
+}
+.post-editor .p-dialog-footer .p-button:hover {
+  background: #233d60;
+}
+.post-editor .p-dialog-footer .p-button-text {
+  background: transparent;
+  border-color: transparent;
+  color: #405571;
+}
+.post-editor .p-dialog-footer .p-button-text:hover {
+  background: #e8eef6;
+}
+.post-editor-fields {
+  display: grid;
+  gap: 0.5rem;
+}
+.post-editor-fields label:not(:first-child) {
+  margin-top: 0.65rem;
+}
+.post-editor-fields textarea {
+  resize: vertical;
+}
+.post-editor .p-button {
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 0.9rem;
+}

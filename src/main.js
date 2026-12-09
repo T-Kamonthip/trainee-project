@@ -23,6 +23,8 @@ import ToastService from "primevue/toastservice";
 import Knob from "primevue/knob";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
+import Dialog from "primevue/dialog";
+import Textarea from "primevue/textarea";
 
 import Card from "primevue/card";
 import Select from "primevue/select";
@@ -59,6 +61,8 @@ app.component("Knob", Knob);
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
+app.component("Dialog", Dialog);
+app.component("Textarea", Textarea);
 
 app.component("DataTable", DataTable);
 app.component("Column", Column);
