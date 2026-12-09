@@ -13,7 +13,13 @@
 @use "pushhavepara2";
 @use "_plus_m";
 @use "_shop";
+@use "_user_c";
 @use "User_p/_user_p";
+@use "Post_c/_post_chart";
+@use "Post_c/_post_table";
+@use "Post_c/_post_overlay";
+@use "Post_c/_post_dialog";
+@use "Post_c/_user_chart";
 html,
 body,
 #app {

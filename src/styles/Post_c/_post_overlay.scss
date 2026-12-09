@@ -1,0 +1,211 @@
+// ของ PrimeVue ที่ถูกวาดใต้ <body>: dropdown, ConfirmDialog, Toast (ต้องเป็น global)
+@use "post_vars" as *;
+
+.p-select-overlay.p-component {
+  font-family: "Segoe UI", "Sarabun", system-ui, sans-serif !important;
+  background: #ffffff;
+  color: $pc-text;
+  border: 1px solid $pc-border;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+  .p-select-list-container {
+    background: #ffffff;
+  }
+
+  .p-select-option {
+    color: $pc-text;
+    font-size: 0.95rem;
+    padding: 0.55rem 0.9rem;
+
+    &:hover,
+    &.p-focus {
+      background: $pc-head-bg;
+      color: $pc-text;
+    }
+
+    &.p-select-option-selected {
+      background: $pc-primary;
+      color: #ffffff;
+    }
+  }
+
+  .p-select-empty-message {
+    color: $pc-muted;
+  }
+}
+
+// ---- Confirm Dialog (ยืนยันการลบ)
+.p-confirmdialog.p-dialog {
+  width: min(26rem, 92vw);
+  background: #ffffff;
+  color: $pc-text;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  font-family: "Segoe UI", "Sarabun", system-ui, sans-serif !important;
+  overflow: hidden;
+
+  .p-dialog-header {
+    padding: 1.5rem 1.5rem 0.5rem;
+    background: #ffffff;
+  }
+
+  .p-dialog-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #020b1a;
+  }
+
+  .p-dialog-close-button {
+    position: static;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: $pc-muted;
+  }
+
+  .p-dialog-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem 1.5rem;
+    background: #ffffff;
+    color: $pc-text;
+  }
+
+  .p-confirmdialog-message {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: #020b1a;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .p-confirmdialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 1.4rem;
+  }
+
+  .p-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0 1.5rem 1.5rem;
+    background: #ffffff;
+  }
+
+  .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    min-width: 6.5rem;
+    padding: 0.6rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    font-family: inherit;
+  }
+
+  .p-confirmdialog-reject-button {
+    background: #ffffff;
+    border: 1px solid $pc-border;
+    color: $pc-text;
+
+    &:hover {
+      background: $pc-head-bg;
+      color: $pc-text;
+    }
+  }
+
+  .p-confirmdialog-accept-button {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
+
+    &:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+  }
+}
+
+// ---- Toast (สีทึบ ตัวอักษรขาว)
+.p-toast {
+  font-family: "Segoe UI", "Sarabun", system-ui, sans-serif !important;
+
+  .p-toast-message {
+    border: none;
+    border-left: 6px solid rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 42, 74, 0.35);
+    outline: none;
+  }
+
+  .p-toast-message-content {
+    padding: 0.9rem 1rem;
+  }
+
+  .p-toast-message-success {
+    background: #16a34a;
+  }
+
+  .p-toast-message-error {
+    background: #dc2626;
+  }
+
+  .p-toast-message-info {
+    background: #1d4ed8;
+  }
+
+  .p-toast-message-warn {
+    background: #d97706;
+  }
+
+  .p-toast-message-success,
+  .p-toast-message-error,
+  .p-toast-message-info,
+  .p-toast-message-warn {
+    .p-toast-summary,
+    .p-toast-detail,
+    .p-toast-message-icon,
+    .p-toast-close-button {
+      color: #ffffff;
+    }
+
+    .p-toast-summary {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .p-toast-detail {
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .p-toast-close-button {
+      position: static;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+  }
+}
+

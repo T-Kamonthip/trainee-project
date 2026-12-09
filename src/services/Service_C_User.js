@@ -19,7 +19,7 @@ const saveLocal = (d) => localStorage.setItem(STORE_KEY, JSON.stringify(d));
 // id > 100 = โพสต์ที่สร้างเองในเครื่อง (ไม่มีใน API)
 const isLocalId = (id) => Number(id) > API_POST_COUNT;
 
-export const Service_User = {
+export const Service_C_User = {
 
   //---User
   // ดึง user ทั้งหมด (ใช้ใน dropdown / ตาราง Users)

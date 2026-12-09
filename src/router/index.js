@@ -214,7 +214,24 @@ const router = createRouter({
           component: () => import("../views/chart/work/userdetail_c.vue"),
           meta: { title: "User Detail" },
         },
+
+        {
+          path: "allpost",
+          name: "allpost",
+          component: () => import("../views/chart/work_friday/post_chart.vue"),
+          meta: { title: "All Posts" },
+        },
+        {
+          path: "alluser",
+          name: "alluser",
+          component: () => import("../views/chart/work_friday/user_chart.vue"),
+          meta: { title: "All Users" },
+        },
+        
+
+
       ],
+      
     },
   ],
 });

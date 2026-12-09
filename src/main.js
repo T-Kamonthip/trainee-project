@@ -20,6 +20,7 @@ import InputText from "primevue/inputtext";
 import ConfirmDialog from "primevue/confirmdialog";
 import ConfirmationService from "primevue/confirmationservice";
 import ToastService from "primevue/toastservice";
+import Toast from "primevue/toast";
 import Knob from "primevue/knob";
 import DataTable from "primevue/datatable";
 import Column from "primevue/column";
@@ -59,6 +60,7 @@ app.component("Knob", Knob);
 app.component("Card", Card);
 app.component("InputText", InputText);
 app.component("ConfirmDialog", ConfirmDialog);
+app.component("Toast", Toast);
 
 app.component("DataTable", DataTable);
 app.component("Column", Column);

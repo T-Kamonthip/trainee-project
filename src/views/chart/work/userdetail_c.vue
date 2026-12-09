@@ -36,7 +36,7 @@
 import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import WorkNav from "./WorkNav.vue";
-import { Service_User } from "@/services/Service_User";
+import { Service_C_User } from "@/services/Service_C_User";
 
 // ของที่ import มา
 const route = useRoute();
@@ -49,7 +49,7 @@ const loading = ref(false);
 onMounted(async () => {
   loading.value = true;
   try {
-    user.value = await Service_User.getUserById(route.params.id);
+    user.value = await Service_C_User.getUserById(route.params.id);
   } catch (err) {
     user.value = null;
   } finally {

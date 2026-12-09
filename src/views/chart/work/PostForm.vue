@@ -73,11 +73,10 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import Toast from "primevue/toast";
 import Textarea from "primevue/textarea";
 import { useToast } from "primevue/usetoast";
 import WorkNav from "./WorkNav.vue";
-import { Service_User } from "@/services/Service_User";
+import { Service_C_User } from "@/services/Service_C_User";
 
 // Props: mode "view" (อ่านอย่างเดียว) | "edit" (แก้ไข) | "create" (สร้างใหม่)
 const props = defineProps({ mode: { type: String, default: "view" } });
@@ -99,9 +98,9 @@ const notFound = ref(false);
 onMounted(async () => {
   loading.value = true;
   try {
-    users.value = await Service_User.getAllUsers();
+    users.value = await Service_C_User.getAllUsers();
     if (props.mode !== "create") {
-      form.value = await Service_User.getPostById(postId.value);
+      form.value = await Service_C_User.getPostById(postId.value);
       loadComments();
     }
   } catch (err) {
@@ -119,7 +118,7 @@ const goEdit = () => router.push({ name: "edit_c", params: { id: postId.value } 
 const loadComments = async () => {
   commentsLoading.value = true;
   try {
-    comments.value = await Service_User.getCommentsByPost(postId.value);
+    comments.value = await Service_C_User.getCommentsByPost(postId.value);
   } finally {
     commentsLoading.value = false;
   }
@@ -135,10 +134,10 @@ const save = async () => {
       body: form.value.body.trim(),
     };
     if (props.mode === "create") {
-      const created = await Service_User.createPost(payload);
+      const created = await Service_C_User.createPost(payload);
       toast.add({ severity: "success", summary: "Created", detail: `Created post #${created.id}`, life: 2000 });
     } else {
-      await Service_User.updatePost(postId.value, payload);
+      await Service_C_User.updatePost(postId.value, payload);
       toast.add({ severity: "success", summary: "Saved", detail: `Updated post #${postId.value}`, life: 2000 });
     }
     setTimeout(goBack, 800);

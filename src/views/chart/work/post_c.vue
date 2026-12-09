@@ -59,17 +59,10 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useRouter, useRoute } from "vue-router";
-import DataTable from "primevue/datatable";
-import Column from "primevue/column";
-import Button from "primevue/button";
-import Select from "primevue/select";
-import Toast from "primevue/toast";
-import ConfirmDialog from "primevue/confirmdialog";
-import InputText from "primevue/inputtext";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "primevue/usetoast";
 import WorkNav from "./WorkNav.vue";
-import { Service_User } from "@/services/Service_User";
+import { Service_C_User } from "@/services/Service_C_User";
 
 // ของที่ import มา
 const router = useRouter();
@@ -91,7 +84,7 @@ onMounted(async () => {
   // มาจากหน้า user detail (?userId=) -> กรองโพสต์ของ user นั้นทันที
   const q = Number(route.query.userId);
   if (q) selectedUserId.value = appliedUserId.value = q;
-  users.value = await Service_User.getAllUsers();
+  users.value = await Service_C_User.getAllUsers();
   await loadPosts();
 });
 
@@ -100,7 +93,7 @@ const loadPosts = async () => {
   const seq = ++requestSeq;
   loading.value = true;
   try {
-    const result = await Service_User.getAllPost(appliedUserId.value);
+    const result = await Service_C_User.getAllPost(appliedUserId.value);
     if (seq !== requestSeq) return; // มีการค้นหาใหม่กว่า ทิ้งผลเก่า
     posts.value = result;
     first.value = 0;
@@ -137,7 +130,7 @@ const deletePost = (post) => {
     acceptProps: { label: "Delete", severity: "danger" },
     accept: async () => {
       try {
-        await Service_User.deletePost(post.id);
+        await Service_C_User.deletePost(post.id);
         posts.value = posts.value.filter((p) => p.id !== post.id);
         toast.add({ severity: "success", summary: "Deleted", detail: `Deleted post #${post.id}`, life: 3000 });
       } catch (err) {
