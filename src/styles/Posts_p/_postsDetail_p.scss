@@ -1,8 +1,10 @@
+@use "theme";
+
 .post-detail {
   max-width: 42rem;
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem) 1rem;
-  color: #233d60;
+  color: theme.$ink;
   font-family: system-ui, sans-serif;
   overflow-wrap: anywhere;
 
@@ -11,29 +13,31 @@
     width: auto;
     height: auto;
     font-size: 0.9rem;
-    background: #2859a3;
-    border-color: #2859a3;
+    background: theme.$accent;
+    border-color: theme.$accent;
     color: white;
 
-    &:hover {
-      background: #233d60;
+    &:not(:disabled):hover {
+      background: theme.$accent-hover;
+      border-color: theme.$accent-hover;
+      color: #fff;
     }
   }
   article {
     margin-top: 1rem;
     overflow: hidden;
     background: #fff;
-    border: 1px solid #ccd8e6;
+    border: 1px solid theme.$border;
     border-radius: 18px;
-    box-shadow: 0 6px 28px #233d6012;
+    box-shadow: 0 6px 28px theme.$shadow;
   }
   .post-author {
     display: flex;
     align-items: center;
     gap: 0.8rem;
     padding: 1.25rem clamp(1rem, 4vw, 1.75rem);
-    background: #f1f6fc;
-    border-bottom: 1px solid #e4ecf5;
+    background: theme.$gradient;
+    border-bottom: 1px solid theme.$border;
   }
   .author-avatar {
     display: grid;
@@ -41,13 +45,13 @@
     flex: 0 0 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    background: #dbe8fa;
-    color: #2859a3;
+    background: theme.$highlight;
+    color: theme.$accent;
   }
   .post-author small {
     display: block;
     margin-top: 0.15rem;
-    color: #586d86;
+    color: theme.$ink;
   }
   h1 {
     margin: 1.4rem clamp(1rem, 4vw, 1.75rem) 0.6rem;
@@ -57,7 +61,7 @@
   }
   .post-body {
     padding: 0 clamp(1rem, 4vw, 1.75rem) 1.5rem;
-    color: #394b60;
+    color: theme.$ink;
   }
   .comments {
     padding: 1rem clamp(1rem, 4vw, 1.75rem);
@@ -75,17 +79,17 @@
     width: 100%;
     padding: 0.85rem clamp(1.25rem, 4vw, 2rem);
     border: 0;
-    border-top: 1px solid #dfe7f0;
-    background: #f8fafd;
-    color: #2859a3;
+    border-top: 1px solid theme.$border;
+    background: theme.$subtle;
+    color: theme.$accent;
     font: inherit;
     cursor: pointer;
   }
   .comments-toggle:hover {
-    background: #edf4ff;
+    background: theme.$tint;
   }
   .comments-toggle:focus-visible {
-    outline: 2px solid #2859a3;
+    outline: 2px solid theme.$accent;
     outline-offset: -3px;
   }
   .comments-toggle i:last-child {
@@ -100,11 +104,11 @@
   }
   li {
     padding: 0.8rem 1rem;
-    background: #f1f5fa;
+    background: theme.$tint;
     border-radius: 4px 14px 14px;
   }
   li small {
-    color: #496481;
+    color: theme.$muted;
   }
   h3 {
     margin: 0.35rem 0;

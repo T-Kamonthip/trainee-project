@@ -1,48 +1,52 @@
+@use "theme";
+
 .post-author-select.p-select {
   background: #fff;
-  border-color: #9dafc5;
+  border-color: theme.$field-border;
   .p-select-label {
-    color: #253750;
+    color: theme.$ink;
   }
   .p-placeholder {
-    color: #607189;
+    color: theme.$muted;
   }
   .p-select-dropdown,
   .p-select-clear-icon {
-    color: #405571;
+    color: theme.$muted;
   }
-  &:hover {
-    border-color: #2859a3;
+  &:not(.p-disabled):hover {
+    background: theme.$subtle;
+    border-color: theme.$accent;
   }
   &:focus-within,
   &.p-select-open {
-    border-color: #2859a3;
-    outline: 2px solid #aaceff;
+    border-color: theme.$accent;
+    outline: 2px solid theme.$focus;
   }
 }
 
 .post-author-options.p-select-overlay {
   background: #fff;
-  color: #253750;
-  border-color: #ccd8e6;
+  color: theme.$ink;
+  border-color: theme.$border;
   .p-select-option {
-    color: #253750;
+    color: theme.$ink;
   }
-  .p-select-option:hover,
+  .p-select-option:not(.p-disabled):hover,
   .p-select-option.p-focus {
-    background: #edf4ff;
+    background: theme.$tint;
+    color: theme.$ink;
   }
   .p-select-option[aria-selected="true"] {
-    background: #dce8f9;
-    color: #233d60;
+    background: theme.$highlight;
+    color: theme.$ink;
   }
   .p-select-filter {
     background: #fff;
-    color: #253750;
-    border-color: #9dafc5;
+    color: theme.$ink;
+    border-color: theme.$field-border;
     &:focus {
-      border-color: #2859a3;
-      outline: 2px solid #aaceff;
+      border-color: theme.$accent;
+      outline: 2px solid theme.$focus;
     }
   }
 }
@@ -69,8 +73,8 @@
   box-sizing: border-box;
   min-height: 100dvh;
   padding: clamp(8px, 2vw, 22px);
-  background: #edf2f8;
-  color: #253750;
+  background: theme.$page;
+  color: theme.$ink;
   font:
     14px/1.4 system-ui,
     sans-serif;
@@ -95,13 +99,13 @@
     padding: 7px 14px;
     font-size: 14px;
     color: white;
-    background: #2859a3;
-    border-color: #2859a3;
+    background: theme.$accent;
+    border-color: theme.$accent;
   }
   .directory-card {
     background: white;
-    border: 1px solid #ccd8e6;
-    box-shadow: 0 4px 18px #19355b0c;
+    border: 1px solid theme.$border;
+    box-shadow: 0 4px 18px theme.$shadow;
     border-radius: 10px;
     overflow: clip;
   }
@@ -114,8 +118,8 @@
   .directory-header {
     flex-wrap: wrap;
     padding: 12px 16px;
-    background: #233d60;
-    color: #fff;
+    background: theme.$gradient;
+    color: theme.$ink;
   }
   h1 {
     margin: 0;
@@ -123,7 +127,7 @@
     color: inherit;
   }
   .directory-icon {
-    color: #aaceff;
+    color: theme.$ink;
   }
   .user-search {
     margin-inline-start: auto;
@@ -132,8 +136,8 @@
   .user-count {
     padding: 2px 10px;
     border-radius: 12px;
-    background: #385477;
-    color: #f1f6ff;
+    background: theme.$accent-hover;
+    color: #fff;
   }
   .p-datatable-table {
     width: 100%;
@@ -144,23 +148,23 @@
     padding: 6px 10px;
     color: inherit;
     border: 0;
-    border-top: 1px solid #e1e7ef;
+    border-top: 1px solid theme.$border;
     overflow-wrap: anywhere;
   }
   .p-datatable-thead > tr > th {
-    background: #e8eef6;
-    color: #405571;
+    background: theme.$tint;
+    color: theme.$muted;
     font-size: 12px;
   }
   .p-datatable-tbody > tr {
     background: white;
-    color: #293b52;
+    color: theme.$ink;
   }
   .p-datatable-tbody > tr:nth-child(even) {
-    background: #f8fafd;
+    background: theme.$subtle;
   }
   .p-datatable-tbody > tr:hover {
-    background: #edf4ff;
+    background: theme.$tint;
   }
   th:nth-child(2) {
     width: 13%;
@@ -188,17 +192,36 @@
     overflow-wrap: normal;
     font-size: 12px;
     gap: 4px;
-    color: #2859a3;
-    background: #eaf1fb;
+    color: theme.$accent;
+    background: theme.$tint;
   }
   .row-actions .p-button-danger {
     color: #a2313b;
     background: #fceff0;
   }
   .row-actions .p-button:hover {
-    background: #dce8f9;
+    background: theme.$highlight;
   }
   .row-actions .p-button-danger:hover {
     background: #f8dfe2;
   }
+}
+
+.member-name {
+  margin: 0;
+  color: theme.$ink;
+  font-size: 1.25rem;
+}
+.member-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1.25rem;
+  color: theme.$ink;
+}
+.member-details dt {
+  font-weight: 600;
+}
+.member-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
 }

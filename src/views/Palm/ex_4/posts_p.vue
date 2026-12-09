@@ -83,6 +83,7 @@
       </DataTable>
     </section>
     <ConfirmDialog group="delete-post" class="post-delete-dialog" />
+    <Toast group="post-actions" />
     <RouterView v-slot="{ Component, route }">
       <component
         :is="Component"
@@ -90,7 +91,7 @@
         v-if="Component"
         :users="users"
         v-bind="route.name === 'Add' ? { initialUserId: selectedUserId } : {}"
-        @saved="onPostSaved"
+        @saved="onPostSaved($event, route.name)"
         @cancel="closeEditor"
       />
     </RouterView>
@@ -101,6 +102,8 @@
 import { computed, onMounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useConfirm } from "primevue/useconfirm";
+import Toast from "primevue/toast";
+import { useToast } from "primevue/usetoast";
 import {
   deletePosts,
   getAllPosts,
@@ -115,6 +118,7 @@ const users = ref([]);
 const selectedUserId = ref(null);
 const router = useRouter();
 const confirm = useConfirm();
+const toast = useToast();
 
 onMounted(async () => {
   try {
@@ -148,6 +152,12 @@ async function removePost(id) {
   try {
     await deletePosts(id);
     posts.value = posts.value.filter((post) => post.id !== id);
+    toast.add({
+      group: "post-actions",
+      severity: "success",
+      summary: "ลบโพสต์สำเร็จ",
+      life: 3000,
+    });
   } catch {
     deleteError.value = "ลบโพสต์ไม่สำเร็จ กรุณาลองอีกครั้ง";
   } finally {
@@ -159,7 +169,7 @@ function closeEditor() {
   router.replace({ name: "Posts_p" });
 }
 
-function onPostSaved(post) {
+function onPostSaved(post, routeName) {
   const index = posts.value.findIndex((item) => item.id === post.id);
   if (index === -1) posts.value.unshift(post);
   else posts.value.splice(index, 1, post);
@@ -168,6 +178,12 @@ function onPostSaved(post) {
     selectedUserId.value = post.userId;
   }
   closeEditor();
+  toast.add({
+    group: "post-actions",
+    severity: "success",
+    summary: routeName === "Add" ? "สร้างโพสต์สำเร็จ" : "บันทึกการแก้ไขสำเร็จ",
+    life: 3000,
+  });
 }
 
 const goToAdd = () => {

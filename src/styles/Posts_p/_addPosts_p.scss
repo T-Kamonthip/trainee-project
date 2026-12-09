@@ -1,10 +1,12 @@
+@use "theme";
+
 .post-editor.p-dialog {
   width: min(32rem, calc(100% - 2rem));
   background: #fff;
 }
 .post-editor .p-dialog-header {
-  color: #ffff;
-  background-color: #233d60;
+  color: theme.$ink;
+  background: theme.$gradient;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 
@@ -15,37 +17,41 @@
   padding-top: 1rem;
 }
 .post-editor-fields label {
-  color: #233d60;
+  color: theme.$ink;
   font-weight: 600;
 }
 .post-editor-fields :is(input, textarea) {
   background: #fff;
-  color: #253750;
-  border-color: #9dafc5;
+  color: theme.$ink;
+  border-color: theme.$field-border;
 }
 .post-editor-fields :is(input, textarea)::placeholder {
-  color: #607189;
+  color: theme.$muted;
 }
 .post-editor-fields :is(input, textarea):focus {
-  border-color: #2859a3;
-  outline: 2px solid #aaceff;
+  border-color: theme.$accent;
+  outline: 2px solid theme.$focus;
 }
 
 .post-editor .p-dialog-footer .p-button {
   color: #fff;
-  background: #2859a3;
-  border-color: #2859a3;
+  background: theme.$accent;
+  border-color: theme.$accent;
 }
-.post-editor .p-dialog-footer .p-button:hover {
-  background: #233d60;
+.post-editor .p-dialog-footer .p-button:not(:disabled):hover {
+  background: theme.$accent-hover;
+  border-color: theme.$accent-hover;
+  color: #fff;
 }
 .post-editor .p-dialog-footer .p-button-text {
   background: transparent;
   border-color: transparent;
-  color: #405571;
+  color: theme.$muted;
 }
-.post-editor .p-dialog-footer .p-button-text:hover {
-  background: #e8eef6;
+.post-editor .p-dialog-footer .p-button-text:not(:disabled):hover {
+  background: theme.$tint;
+  border-color: transparent;
+  color: theme.$accent-hover;
 }
 .post-editor-fields {
   display: grid;
