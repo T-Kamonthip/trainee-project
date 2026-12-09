@@ -1,0 +1,139 @@
+.directory {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: clamp(8px, 2vw, 22px);
+  background: #edf2f8;
+  color: #253750;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+
+  .directory-toolbar,
+  .directory-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  .directory-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-block: clamp(0px, 7vh, 72px) 10px;
+  }
+  .add-user.p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 7px 14px;
+    font-size: 14px;
+    color: white;
+    background: #2859a3;
+    border-color: #2859a3;
+  }
+  .directory-card {
+    background: white;
+    border: 1px solid #ccd8e6;
+    box-shadow: 0 4px 18px #19355b0c;
+    border-radius: 10px;
+    overflow: clip;
+  }
+  .directory-header,
+  .row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .directory-header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #233d60;
+    color: #fff;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    color: inherit;
+  }
+  .directory-icon {
+    color: #aaceff;
+  }
+  .user-search {
+    margin-inline-start: auto;
+    width: min(12rem, 100%);
+  }
+  .user-count {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #385477;
+    color: #f1f6ff;
+  }
+  .p-datatable-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .p-datatable-thead > tr > th,
+  .p-datatable-tbody > tr > td {
+    padding: 6px 10px;
+    color: inherit;
+    border: 0;
+    border-top: 1px solid #e1e7ef;
+    overflow-wrap: anywhere;
+  }
+  .p-datatable-thead > tr > th {
+    background: #e8eef6;
+    color: #405571;
+    font-size: 12px;
+  }
+  .p-datatable-tbody > tr {
+    background: white;
+    color: #293b52;
+  }
+  .p-datatable-tbody > tr:nth-child(even) {
+    background: #f8fafd;
+  }
+  .p-datatable-tbody > tr:hover {
+    background: #edf4ff;
+  }
+  th:nth-child(2) {
+    width: 13%;
+  }
+  th:nth-child(4) {
+    width: 25%;
+  }
+  th:last-child {
+    width: 17rem;
+  }
+  .user-name {
+    font-weight: 600;
+  }
+  .row-actions {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .row-actions .p-button {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 4px 7px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: 12px;
+    gap: 4px;
+    color: #2859a3;
+    background: #eaf1fb;
+  }
+  .row-actions .p-button-danger {
+    color: #a2313b;
+    background: #fceff0;
+  }
+  .row-actions .p-button:hover {
+    background: #dce8f9;
+  }
+  .row-actions .p-button-danger:hover {
+    background: #f8dfe2;
+  }
+}
