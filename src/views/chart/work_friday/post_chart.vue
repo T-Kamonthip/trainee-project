@@ -160,7 +160,8 @@ const saveForm = async () => {
         if (mode.value === "create") {
             await Post_c.createPost(form.value);
             
-            posts.value.push({ ...form.value, id: Date.now() });
+            const nextId = Math.max(0, ...posts.value.map((p) => p.id)) + 1;
+            posts.value.push({ ...form.value, id: nextId });
             toast.add({ severity: "success", summary: "Created", detail: "Created post", life: 3000 });
         } else {
             await Post_c.updatePost(form.value.id, form.value);
