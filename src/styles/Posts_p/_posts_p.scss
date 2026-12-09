@@ -1,5 +1,18 @@
 @use "theme";
 
+.directory,
+.post-detail,
+.post-editor,
+.post-delete-dialog,
+.post-author-options,
+.post-actions-toast {
+  font-family: theme.$font-family;
+
+  :where(button, input, textarea, select) {
+    font-family: inherit;
+  }
+}
+
 .post-author-select.p-select {
   background: #fff;
   border-color: theme.$field-border;
@@ -65,9 +78,8 @@
   padding: clamp(8px, 2vw, 22px);
   background: theme.$page;
   color: theme.$ink;
-  font:
-    14px/1.4 system-ui,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 
   .directory-toolbar,
   .directory-card {

@@ -83,7 +83,7 @@
       </DataTable>
     </section>
     <ConfirmDialog group="delete-post" class="post-delete-dialog" />
-    <Toast group="post-actions" />
+    <Toast group="post-actions" class="post-actions-toast" />
     <RouterView v-slot="{ Component, route }">
       <component
         :is="Component"

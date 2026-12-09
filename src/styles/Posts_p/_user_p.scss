@@ -75,9 +75,8 @@
   padding: clamp(8px, 2vw, 22px);
   background: theme.$page;
   color: theme.$ink;
-  font:
-    14px/1.4 system-ui,
-    sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 
   .directory-toolbar,
   .directory-card {
